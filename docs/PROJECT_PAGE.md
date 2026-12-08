@@ -1,6 +1,6 @@
 # Devpost project page copy
 
-Paste these into the Devpost submission form. The demo and repository links are live; only the video link is still open.
+Paste these into the Devpost submission form. The demo, repository and video links are live and already entered in the form.
 
 ## Project name
 
@@ -70,7 +70,7 @@ Founders do not need a faster answer as much as they need a checkable one. Speed
 
 - Public demo: https://zyf2492313716-cloud.github.io/regpath/
 - Repository: https://github.com/zyf2492313716-cloud/regpath
-- Demo video: <YouTube or Vimeo URL, still to record>
+- Demo video: https://youtu.be/KYpX7wZPc3Y
 - Architecture diagram: https://github.com/zyf2492313716-cloud/regpath/blob/main/assets/architecture.svg
 
 ## Submission notes
