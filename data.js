@@ -42,10 +42,10 @@ window.REGPATH_DATA = {
     },
     {
       id: "energy",
-      label: "Does it deliver energy or power to the body?",
-      hint: "Active devices that act on tissue usually sit higher than passive instruments.",
+      label: "Is it an active device, meaning it needs power to work?",
+      hint: "Sensing devices are active too. Active status is a classification determinant even when nothing is delivered to the body.",
       options: [
-        { v: "active", t: "Yes, it delivers energy", w: 2 },
+        { v: "active", t: "Yes, it is powered", w: 2 },
         { v: "passive", t: "No, passive", w: 0 }
       ]
     },

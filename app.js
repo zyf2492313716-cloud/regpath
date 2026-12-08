@@ -91,7 +91,7 @@
     if (a.contact === "implant") reasons.push("Implanted or long-term indwelling contact is an explicit high-risk determinant.");
     if (a.contact === "invasive") reasons.push("Surgically invasive contact raises the tier before any other factor is weighed.");
     if (a.contact === "surface_long") reasons.push("Surface contact beyond 24 hours is treated more severely than transient contact.");
-    if (a.energy === "active") reasons.push("Delivering energy to tissue is an active-device characteristic and pulls the tier upward.");
+    if (a.energy === "active") reasons.push("It is an active device: operation depends on a power source, which is a classification determinant in its own right.");
     if (a.users !== "clinician") reasons.push("Operation by a lay user adds a usability and labelling burden.");
     if (a.claims === "disease") reasons.push("Public claims include disease prevention, diagnosis or treatment, which keeps the product in device scope.");
     if (a.sterile === "sterile") reasons.push("A sterile barrier brings sterilization validation and aseptic processing into the dossier.");
