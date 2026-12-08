@@ -1,5 +1,7 @@
 # Demo video script, three minutes
 
+A recorded version already exists at `../../RegPath_演示视频.mp4` (2:02, 1280x800, Samantha voice). Use this script if it needs to be re-recorded.
+
 Format: screen recording with voiceover. Record at 1440 by 900, browser at 100 percent zoom, no notifications, no personal tabs visible. Keep the cursor still unless it is doing something.
 
 ## 0:00 to 0:18, the wall

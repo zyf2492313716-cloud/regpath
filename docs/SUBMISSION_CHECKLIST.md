@@ -26,13 +26,14 @@ Status as of 2026-12-08. Update each line when it changes; the final submission 
 
 ## Video and page
 
-- [ ] Demo video, three minutes or less, uploaded to YouTube or Vimeo. Script is ready in `docs/DEMO_SCRIPT.md`.
+- [x] Demo video recorded: 2 minutes 2 seconds, 1280x800, narrated. File `../RegPath_演示视频.mp4`.
+- [ ] Video uploaded to YouTube or Vimeo, link pasted into Devpost.
 - [ ] Devpost project page in English, all sections filled, links inserted. Copy is ready in `docs/PROJECT_PAGE.md`.
 - [ ] Team members accepted the Devpost invites, so the project has two to four members.
 
 ## Submission
 
-- [ ] Project renamed from Untitled to RegPath on Devpost.
+- [x] Project renamed to RegPath on Devpost, tagline and story filled, demo and repository links attached.
 - [ ] Overview, details and additional info steps completed on Devpost.
 - [ ] Submitted before 18 December 2026, 17:00 Paris time. Internal target: 18 December, 16:00 Paris time.
 
