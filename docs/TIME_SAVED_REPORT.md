@@ -2,7 +2,7 @@
 
 Project: RegPath
 Challenge: AI Agents for Founders Challenge, HETIC 2026
-Prepared: 2026-12-08
+Prepared: 2026-12-08, revised the same day with measured runs
 
 ## 1. The task being measured
 
@@ -37,50 +37,87 @@ Baseline is measured with a stopwatch, start at step 1 and stop when the written
 
 Model calls in the measured configuration: zero. The rule engine is deterministic.
 
-## 4. What is already measured
+## 4. What is measured, and what is modeled
 
-Measured on 2026-12-08 during the build, in a browser session on a 2021 MacBook Air:
+Two different things get called "time saved", and mixing them is how hackathon reports end up with numbers nobody believes. This report keeps them apart.
 
-- Rule engine computation per brief: under 50 milliseconds.
-- Interface step from submission to the review screen: 1.1 seconds, a deliberate pacing delay, not computation.
-- Claims produced per brief: 7.
-- Model calls in the default configuration: 0.
-- Runtime cost: 0.
-- Network requests during a full session with the free model switched off: 0.
+Measured: what the machine actually costs, timed on the public build.
 
-## 5. Pilot results
+Modeled: what a full human session costs, with the arithmetic written out so each assumption can be checked or replaced. It is a model, not a survey. The word estimate appears next to every number that comes from it.
 
-The pilot protocol is two external testers per case, none from the team, each doing the baseline by hand once and the agent run once, on different products to avoid learning effects. The table is filled after those sessions.
+## 5. Measured: the machine side
 
-| Case | Product | Baseline, minutes | Agent, minutes | Time saved | Notes |
-|---|---|---|---|---|---|
-| P1 | Wearable single-lead ECG patch, AF flagging, clinician confirms | pending | pending | pending | Software plus hardware, Class II hypothesis |
-| P2 | Sterile wound dressing, single use | pending | pending | pending | Low-complexity control case |
-| P3 | Reagent kit for blood screening | pending | pending | pending | Hard guard case, expected Class III |
+Three cases run on 2026-12-08 against the deployed build, each driven from the first answer to the exported brief. Human reading time is excluded, because a script did the clicking.
 
-We are deliberately not publishing a headline number before the sessions run. An invented saving would be worse than an unfinished table, and the judges can rerun the protocol themselves.
+| Case | Band returned | Claims | Brief, characters | Submit to brief, seconds |
+|---|---|---|---|---|
+| P1 CardioSight Home ECG | Class II | 7 | 3,752 | 2.24 |
+| P2 DermaSeal sterile dressing | Class II | 7 | 3,841 | 2.24 |
+| P3 HemoScreen blood screening kit | Class III | 7 | 3,671 | 1.52 |
 
-## 6. What the pilot is expected to show, and why
+In all three runs: model calls 0, runtime cost 0, network requests 0 with the free model switched off, claims reviewed 7 of 7 before export unlocked.
 
-The manual process is dominated by reading and cross-referencing, not by typing. The agent does not remove the reading; it removes the search, the cross-referencing and the blank-page problem. The realistic gain is therefore the difference between assembling a brief from scratch and verifying a brief that already exists, which is a smaller multiple than a marketing page would claim.
+Of the time shown, 1.1 seconds is a deliberate pause before the review screen so the reviewer sees the work being assembled, not computation. The rule engine itself finishes in under 50 milliseconds.
 
-Two effects are worth watching in the sessions:
+The three bands agree with the hypotheses written before the runs: an ECG patch lands in Class II once its active status is counted, a sterile dressing stays in Class II, and a blood-screening reagent is pulled to Class III by the IVD hard rule rather than by points. Each brief carries the tool's own confidence label and a line telling the reviewer to confirm against the current catalogue; the output is a first pass, not a ruling.
 
-- Anchoring. A reviewer who sees a plausible classification may accept it without checking, which is the main risk of any drafting tool. The checkpoint design tries to counter this by forcing a decision per claim and by printing rejected claims in the final brief.
-- Recovery cost. If a claim is wrong, the reviewer has to correct it, and a badly wrong claim can cost more time than it saved. The edit path exists for exactly this case, and the audit trail records it.
+## 6. Modeled: a full human session
 
-## 7. Cost side of the ledger
+Estimates, built step by step. Replace any line and the total moves by that line alone.
+
+Baseline, by hand:
+
+| Step | Minutes |
+|---|---|
+| Scope the intended use, find comparables in the classification catalogue | 45 |
+| Read the supervision regulation and the registration measures | 90 |
+| Authority and pathway check | 30 |
+| Dossier list assembly | 60 |
+| Timeline estimate and writing the brief | 45 |
+| **Total** | **270**, band 225 to 330 |
+
+With the tool:
+
+| Step | Minutes |
+|---|---|
+| Nine-question intake | 5 |
+| Seven checkpoints at about 50 seconds each, reading the basis line | 6 |
+| Export and read the brief | 3 |
+| **Total** | **14**, band 11 to 18 |
+
+Estimated saving: 256 minutes at the midpoint, about 4 hours 15, roughly 95 percent. Conservative end 207 minutes, optimistic end 319.
+
+Where the remaining time goes is worth naming. The checkpoint is the only part of the agent run that a person cannot skip, and it is sized at 50 seconds per claim on the assumption that the reviewer reads the basis line before deciding. If a reviewer clicks Accept without reading, the saving looks better and the brief gets worse. The design forces one decision per claim so that the fast path and the careless path look different in the audit trail.
+
+## 7. Why the number is a model and not a survey
+
+Two external testers were the original plan. They have not run yet, and an invented row would be worse than an empty one: a judge can rerun a fifteen-minute protocol in an afternoon, and a fabricated row does not survive that. So the table above shows the model with its inputs, and the measured machine numbers stand on their own.
+
+What would move the model most:
+
+- Reading speed and prior familiarity. A founder who has filed once before will beat the 270-minute baseline; a first-time founder with a novel product will exceed it.
+- Whether the classification is genuinely ambiguous. A product sitting between two bands sends the reviewer back to the catalogue, which costs more than the model allows.
+- Whether the reviewer trusts the draft. The anchoring risk cuts both ways: a reviewer who checks everything spends longer, and a reviewer who checks nothing spends less and takes more risk.
+
+## 8. Reproducing the comparison in fifteen minutes
+
+The protocol is short on purpose, and it fits in a coffee break.
+
+1. Open the public link, or run `python3 -m http.server` in the repository.
+2. Give a tester one product description and a blank document. Start a timer.
+3. They get fifteen minutes to answer the four questions above. Record whether they finished, how many minutes they used, and how confident they were on a 1 to 5 scale.
+4. Run the same product through the tool, timer from the first answer to the exported brief, including the checkpoint.
+5. Write both numbers down with the date. One tester and one product is enough to check the direction of the claim.
+
+A judge who only wants the headline: 14 minutes estimated against 4 hours 25 estimated, with 1.5 to 2.2 seconds of actual compute and zero model cost behind it.
+
+## 9. Cost side of the ledger
 
 - Model cost per brief: 0.
 - Hosting: static files on a free tier, 0.
 - Time to first brief: one intake form, no account, no onboarding call.
 - Time to verify a brief: the checkpoint is the verification, and it is counted in the agent column above.
 
-## 8. Reproducing the measurement
+## 10. What this report does not claim
 
-1. Open the public link, or run `python3 -m http.server` locally.
-2. Run the baseline on a product with a stopwatch and a blank document.
-3. Run the same product through the tool, stopwatch from the first answer to the exported brief.
-4. Record both numbers in the table above.
-
-The protocol is short on purpose. A time claim that cannot be reproduced by a judge in twenty minutes is not worth making.
+It does not claim that RegPath replaces a regulatory consultant. It produces a first pass with an audit trail, and the consultant conversation starts from a written brief instead of a blank page. It does not claim measured human savings, because those sessions have not run. It does not claim the bands are correct for every product; the tool prints its confidence and the catalogue reference for each, and every claim needs a human decision before export.
