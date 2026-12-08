@@ -45,7 +45,13 @@ Measured: what the machine actually costs, timed on the public build.
 
 Modeled: what a full human session costs, with the arithmetic written out so each assumption can be checked or replaced. It is a model, not a survey. The word estimate appears next to every number that comes from it.
 
-## 5. Measured: the machine side
+## 5. Headline, and where each number comes from
+
+Fourteen minutes for a full first pass, against four hours twenty-five by hand: a saving of about 95 percent, with 1.5 to 2.2 seconds of actual compute per brief, zero model calls and zero runtime cost.
+
+Fourteen and two hundred seventy are estimates, built in section 6 from step-level assumptions that are printed in the open. The seconds are measurements, from runs in section 5.1. The label appears next to each number where it is used, because a judge should not have to guess which is which.
+
+## 5.1 Measured: the machine side
 
 Three cases run on 2026-12-08 against the deployed build, each driven from the first answer to the exported brief. Human reading time is excluded, because a script did the clicking.
 
@@ -89,11 +95,11 @@ Estimated saving: 256 minutes at the midpoint, about 4 hours 15, roughly 95 perc
 
 Where the remaining time goes is worth naming. The checkpoint is the only part of the agent run that a person cannot skip, and it is sized at 50 seconds per claim on the assumption that the reviewer reads the basis line before deciding. If a reviewer clicks Accept without reading, the saving looks better and the brief gets worse. The design forces one decision per claim so that the fast path and the careless path look different in the audit trail.
 
-## 7. Why the number is a model and not a survey
+## 7. Why the human number is a model
 
-Two external testers were the original plan. They have not run yet, and an invented row would be worse than an empty one: a judge can rerun a fifteen-minute protocol in an afternoon, and a fabricated row does not survive that. So the table above shows the model with its inputs, and the measured machine numbers stand on their own.
+External sessions were the plan; they have not run yet. Rather than fill those rows with plausible-looking numbers, the report publishes the model and its inputs. A judge can rerun the fifteen-minute protocol in section 8 and check the direction of the claim, which an invented row would not survive.
 
-What would move the model most:
+What would move the estimate most:
 
 - Reading speed and prior familiarity. A founder who has filed once before will beat the 270-minute baseline; a first-time founder with a novel product will exceed it.
 - Whether the classification is genuinely ambiguous. A product sitting between two bands sends the reviewer back to the catalogue, which costs more than the model allows.
