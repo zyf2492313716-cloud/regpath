@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RegPath - NMPA pathway brief for medtech founders</title>
+<meta name="description" content="A free, human-reviewed first pass on how a medtech product is likely regulated in China.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div>
+      <div class="brand">Reg<span>Path</span></div>
+      <div class="tagline">A first pass on China device regulation, reviewed by you before it counts</div>
+    </div>
+    <button class="btn btn-ghost btn-small" id="modelBtn">Free model settings</button>
+  </header>
+
+  <section id="s-landing" class="section active">
+    <div class="hero">
+      <h1>Know the regulatory path before you build the next version.</h1>
+      <p>Medtech founders lose weeks figuring out whether a product is a device, which class it lands in, who accepts the filing, and what the dossier has to contain. RegPath turns that into a structured brief in minutes. Every claim arrives with its reasoning and has to be accepted, edited or rejected by you before the brief can leave the tool.</p>
+      <button class="btn btn-primary" id="startBtn">Start a pathway brief</button>
+      <p class="fineprint">Runs entirely in your browser. No paid model, no API key, no upload of your product description anywhere.</p>
+    </div>
+
+    <div class="note">How it works: seven questions about intended use, form, patient contact, energy, users and claims feed a deterministic rule engine. The engine produces seven claims. You review each one at a checkpoint, and only then does the brief export. If a claim looks wrong, edit it or reject it; rejected claims stay visible as open items instead of quietly disappearing.</div>
+  </section>
+
+  <section id="s-intake" class="section">
+    <div class="progress" id="progress"></div>
+    <h2 style="font-size:24px;margin:0 0 6px;">Describe the product as it would be filed</h2>
+    <p style="color:#46586d;font-size:14.5px;margin:0 0 26px;">Short answers are enough. The wording matters more than the technology, because intended use is what the reviewer reads first.</p>
+
+    <div class="field" style="margin-bottom:18px;">
+      <div class="q">Product name</div>
+      <input type="text" id="productName" placeholder="e.g. CardioSight Home ECG">
+    </div>
+
+    <div class="field" style="margin-bottom:18px;">
+      <div class="q">What does it do, in plain words?</div>
+      <div class="hint">Write it the way you would say it to a clinician. Mention what it measures or changes, and who uses it.</div>
+      <textarea id="description" rows="5" placeholder="A wrist-worn patch that records a single-lead ECG for 14 days and flags possible atrial fibrillation for a cardiologist to confirm."></textarea>
+    </div>
+
+    <div id="questions" class="form-grid"></div>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="runBtn" disabled>Build the brief</button>
+      <span style="color:#7a8797;font-size:13px;">Seven questions plus a description. Nothing leaves the browser.</span>
+    </div>
+  </section>
+
+  <section id="s-working" class="section">
+    <div class="working">
+      <div class="pulse"></div>
+      <p>Weighing intended use, contact, energy and claims against the classification determinants.</p>
+    </div>
+  </section>
+
+  <section id="s-review" class="section">
+    <div class="review-head">
+      <div>
+        <h2>Human checkpoint</h2>
+        <p style="color:#46586d;font-size:14px;margin:6px 0 0;">Accept, edit or reject each claim. The export stays locked until every one is resolved.</p>
+      </div>
+      <div class="counter" id="counter">0 of 7 reviewed</div>
+    </div>
+    <div id="claims" style="margin-top:22px;"></div>
+    <div class="actions">
+      <button class="btn btn-primary" id="exportBtn" disabled>Generate the brief</button>
+      <button class="btn btn-ghost" id="backBtn">Back to answers</button>
+    </div>
+  </section>
+
+  <section id="s-brief" class="section">
+    <div class="brief">
+      <h2>Pathway brief</h2>
+      <div class="sub">Reviewed, exportable, and stamped with the decisions you made.</div>
+      <div class="meter">
+        <div><strong id="mElapsed">-</strong>elapsed</div>
+        <div><strong id="mClaims">-</strong>claims reviewed</div>
+        <div><strong id="mCalls">0</strong>model calls</div>
+        <div><strong id="mCost">¥0</strong>runtime cost</div>
+      </div>
+      <div class="note" id="modelNote"></div>
+      <pre id="briefText"></pre>
+      <div class="actions">
+        <button class="btn btn-primary" id="downloadMd">Download markdown</button>
+        <button class="btn btn-ghost" id="downloadJson">Download audit trail</button>
+        <button class="btn btn-ghost" id="restartBtn">Start another product</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    RegPath produces a structured first pass, not legal advice. Classification depends on the current NMPA catalogue and on wording you have not finalised yet. Built for the AI Agents for Founders Challenge, HETIC 2026.
+  </footer>
+</div>
+
+<div class="modal-back" id="modelModal">
+  <div class="modal">
+    <h3>Free model settings</h3>
+    <p>The brief works with no model at all. If you want a short generated narrative, point it at a free tier. The key stays in this browser tab and is never sent anywhere except the provider you choose.</p>
+    <div class="field" style="margin-bottom:12px;">
+      <div class="q">Provider</div>
+      <select id="provider" style="width:100%;padding:10px;border:1px solid #e2ded3;border-radius:8px;">
+        <option value="off">Off, deterministic only</option>
+        <option value="openrouter">OpenRouter free model</option>
+      </select>
+    </div>
+    <div class="field" style="margin-bottom:12px;">
+      <div class="q">Model</div>
+      <input type="text" id="modelInput" value="meta-llama/llama-3.3-70b-instruct:free">
+    </div>
+    <div class="field">
+      <div class="q">API key</div>
+      <input type="text" id="keyInput" placeholder="Only needed if you enable a provider">
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary btn-small" id="modelSave">Save</button>
+      <button class="btn btn-ghost btn-small" id="modelClose">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
