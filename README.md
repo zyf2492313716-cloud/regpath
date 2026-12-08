@@ -4,6 +4,8 @@ A human-reviewed first pass on how a medtech product is likely regulated in Chin
 
 Built for the **AI Agents for Founders Challenge, HETIC 2026**.
 
+Live demo: https://zyf2492313716-cloud.github.io/regpath/
+
 ## The problem
 
 A founder with a new device idea has to answer four questions before spending money: is this a medical device at all, which class does it land in, who accepts the filing, and what has to be in the dossier. The answers live across a regulation, a classification catalogue, review guidelines and the unwritten experience of consultants. Assembling a first pass normally takes days of reading, and the output is usually a set of notes that nobody can audit later.

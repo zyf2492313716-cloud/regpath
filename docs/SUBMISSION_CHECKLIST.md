@@ -11,9 +11,9 @@ Status as of 2026-12-08. Update each line when it changes; the final submission 
 ## Artifact
 
 - [x] Working agent, static, no server, no account.
-- [x] Public repository with setup instructions. See the repository root README.
+- [x] Public repository with setup instructions: https://github.com/zyf2492313716-cloud/regpath
 - [x] Architecture diagram. `assets/architecture.svg`.
-- [ ] Public demo link that judges can open without paying. GitHub Pages, to be enabled after the first push.
+- [x] Public demo link that judges can open without paying: https://zyf2492313716-cloud.github.io/regpath/
 - [x] No keys, tokens or credentials anywhere in the repository, the exports or the video plan.
 
 ## Documents
