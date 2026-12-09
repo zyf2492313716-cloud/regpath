@@ -12,7 +12,8 @@
     model: { provider: "off", key: "", model: "meta-llama/llama-3.3-70b-instruct:free", calls: 0, narrative: "", error: "" },
     followups: {},
     followDefs: [],
-    runToken: 0
+    runToken: 0,
+    catalog: []
   };
 
   const $ = (sel, root) => (root || document).querySelector(sel);
@@ -124,6 +125,67 @@
     show("s-follow");
   }
 
+  const ZH = { ecg: "心电", electrocardiogram: "心电", patch: "贴片", wearable: "穿戴", ultrasound: "超声",
+    implant: "植入", screw: "螺钉", catheter: "导管", stent: "支架", glucose: "血糖", reagent: "试剂",
+    assay: "试剂", dressing: "敷料", bandage: "敷料", sterile: "无菌", software: "软件", algorithm: "算法",
+    monitor: "监护", therapy: "治疗", treatment: "治疗", diagnostic: "诊断", diagnosis: "诊断",
+    blood: "血液", screening: "筛查", home: "家用", clinician: "临床", kids: "儿童",
+    wound: "伤口", burn: "烧伤", surgical: "手术", surgery: "手术", foam: "泡沫", gel: "凝胶",
+    sensor: "传感器", electrode: "电极", infusion: "输液", syringe: "注射器", needle: "针",
+    oxygen: "氧气", mask: "面罩", ventilator: "呼吸机", dental: "口腔", bone: "骨", lens: "晶体",
+    contact_lens: "接触镜", hearing: "助听", pregnancy: "妊娠", fetus: "胎儿", dialysis: "透析",
+    pacemaker: "起搏器", defibrillator: "除颤器", insulin: "胰岛素", radiotherapy: "放射治疗" };
+
+  function catalogQuery() {
+    const a = state.answers;
+    const m = {
+      purpose: { diagnose: "诊断", treat: "治疗", monitor: "监护", prevent: "预防", wellness: "保健", research: "研究" },
+      form: { software: "软件", hardware: "", combined: "", ivd_reagent: "体外诊断 血型 分析仪器", ivd_instrument: "分析仪器 体外诊断" },
+      contact: { none: "", surface_short: "体表", surface_long: "体表", invasive: "有创", implant: "植入" },
+      energy: { active: "有源", passive: "无源", none: "" },
+      users: { clinician: "临床", lay: "家用", both: "家用 临床" },
+      sterile: { sterile: "无菌", non_sterile: "" },
+      ivd_use: { blood: "血液 筛查", other: "体外诊断", na: "", unsure: "" },
+      claims: { disease: "疾病 诊断 治疗", wellness: "保健", unsure: "" }
+    };
+    const words = [];
+    Object.keys(m).forEach((qid) => {
+      const v = a[qid];
+      const t = v && m[qid][v];
+      if (t) words.push(t);
+    });
+    const text = (state.productName + " " + state.description).toLowerCase();
+    Object.keys(ZH).forEach((k) => { if (text.indexOf(k) >= 0) words.push(ZH[k]); });
+    return words.join(" ");
+  }
+
+  function renderCatalog() {
+    const panel = $("#catalogPanel");
+    const items = state.catalog || [];
+    if (!items.length) { panel.innerHTML = ""; return; }
+    const map = { III: "Ⅲ", II: "Ⅱ", I: "Ⅰ" };
+    let html = '<div class="catalog"><div class="cap">Reference check · NMPA classification catalogue, ' +
+      (window.RegPathCatalog ? window.RegPathCatalog.size : items.length) + " entries bundled and searched offline</div>";
+    items.forEach((it) => {
+      html += '<div class="row"><span class="code">' + it.c + '</span><span class="nm">' + it.n +
+        '</span><span class="cls">Class ' + it.t + "</span></div>";
+    });
+    const want = map[state.analysis.band];
+    if (want) {
+      const same = items.filter((it) => it.t === want);
+      const other = items.filter((it) => it.t !== want);
+      if (!same.length) {
+        html += '<div class="warn">The rule engine landed on Class ' + state.analysis.band +
+          ", and none of the three closest catalog entries sits there. Read the entries before you accept the classification. If the gap is real, reject the claim and say why.</div>";
+      } else if (other.length) {
+        html += '<div class="note">' + same[0].c + " shares the engine's Class " + state.analysis.band +
+          ". The other entries run at a different level because of their material or claims; open the one that matches your product before you sign.</div>";
+      }
+    }
+    html += "</div>";
+    panel.innerHTML = html;
+  }
+
   function goReview() {
     const token = ++state.runToken;
     show("s-working");
@@ -131,7 +193,9 @@
     setTimeout(() => {
       if (token !== state.runToken) return;
       state.analysis = analyse();
+      state.catalog = window.RegPathCatalog ? window.RegPathCatalog.search(catalogQuery(), 3) : [];
       state.claims = buildClaims(state.analysis);
+      renderCatalog();
       renderReview();
       show("s-review");
       progress(3);
@@ -392,6 +456,11 @@
       lines.push("Boundary flags: " + an.flags.join(" "));
     }
     lines.push("");
+    if (state.catalog.length) {
+      lines.push("## Catalog precedents");
+      state.catalog.forEach((c) => lines.push("- " + c.c + " " + c.n + " (Class " + c.t + ")"));
+      lines.push("");
+    }
     lines.push("## Dossier checklist");
     const dossier = decisionText(state.claims.find((c) => c.id === "dossier"));
     dossier.split("\n").forEach((x) => lines.push("- " + x.replace(/^\d+\.\s*/, "")));
@@ -448,6 +517,7 @@
       score: state.analysis.score,
       claims: state.claims.map((c) => ({ id: c.id, kind: c.kind, confidence: c.confidence, decision: state.decisions[c.id], text: state.edits[c.id] || c.body })),
       followups: state.followDefs.map((f) => ({ question: f.q, why: f.why, answer: state.followups[f.id] || null })),
+      catalog: state.catalog.map((c) => ({ code: c.c, name: c.n, class: c.t })),
       model: { provider: state.model.provider, model: state.model.model, calls: state.model.calls, error: state.model.error },
       generatedAt: new Date().toISOString(),
       disclaimer: D.disclaimer

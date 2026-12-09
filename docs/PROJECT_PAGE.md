@@ -24,6 +24,10 @@ When two answers point at different classes, the tool stops and asks up to three
 
 A deterministic rule engine weighs the answers and applies two hard guards, one for implants and one for blood-screening IVD. It returns seven claims: whether the product is a device at all, the likely class band, the pathway and the competent authority, the dossier checklist for that band, an indicative timeline, the risks that usually sink a filing in that band, and the questions the founder has to settle first.
 
+The rule engine is not the last word. Every run also searches the NMPA classification catalogue, 1,170 entries across all 22 subdirectories, bundled into the page and queried offline. The three closest precedents are printed with their codes and classes, next to the band the engine chose. When none of them sits in that band, the page says so and asks the founder to defend the difference or reject the claim.
+
+![The catalogue check](https://raw.githubusercontent.com/zyf2492313716-cloud/regpath/main/assets/screen-catalog.png)
+
 Each claim carries its reasoning and a confidence level, then the tool stops. The founder accepts, edits or rejects all seven. Export stays disabled until nothing is left unresolved, and a rejected claim is printed as rejected in the brief, so it cannot quietly disappear.
 
 ![The human checkpoint](https://raw.githubusercontent.com/zyf2492313716-cloud/regpath/main/assets/screen-checkpoint.png)
@@ -50,6 +54,7 @@ The second was the checkpoint. A single "I agree" box is cheap and meaningless, 
 - Export that refuses to run until all seven claims are resolved, enforced in code rather than in the interface.
 - A rejected claim that stays visible in the brief.
 - An audit trail a judge can read: answers, decisions, model calls, cost.
+- A catalogue check against 1,170 NMPA entries in about 30 ms, with disagreement surfaced instead of hidden.
 - A calibration log that records its own corrections. The ECG patch started as Class III and moved to Class II after we rewrote the power question, and the change is in the notes.
 
 ## With another month
