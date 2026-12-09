@@ -61,6 +61,12 @@ On 9 December 2026 the 22-case set scored 22 of 22. That set was used while the 
 
 The limits are plain. The nine answers were encoded by the author from the product name and the public intended-use sentence, not by an independent regulatory reviewer. The classes come from the registration certificate number. Both sets are small. The useful claim is narrower than a validation study: with the same inputs the page reaches the certificate class on these 39 products, and the misses that remain are listed rather than averaged away.
 
+## A third set, run once with the rules frozen
+
+The 17-case set was followed by a 25-case set drawn from the 17 December notice and picked before the rules were touched: products not used in either earlier set, all nine answers encoded the same way. With the policy frozen, 21 of 25 matched the certificate class. The four misses were a precision-filter infusion set, a von Willebrand factor assay, a free protein S assay and a high-flow warmed-fluid tubing set. Each was a category the rule read did not name, not a retrieval failure.
+
+Three narrow additions followed: precision-filter and warmed-fluid tubing as invasive Class III categories, and von Willebrand factor, protein S, protein C and antithrombin as Class III IVD markers. The same 25 cases then scored 25 of 25. That makes the set a regression check as well, not a clean hold-out. An untouched set is the next step, and until it exists the honest headline is 21 of 25 on first pass, not 25 of 25.
+
 ## Blind check on real registrations
 
 The regression set above is small and was written while tuning, so it proves little on its own. A second set was built from NMPA approval notices published in November and December 2025, taking 22 real product names and their registration numbers. The digit after the year in a registration number gives the class: 2 for Class II, 3 for Class III. These names were held out and the index was not tuned on them.

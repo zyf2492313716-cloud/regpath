@@ -2,7 +2,7 @@
 
 Project: RegPath
 Challenge: AI Agents for Founders Challenge, HETIC 2026
-Prepared: 2026-12-08, revised the same day with measured runs
+Prepared: 2026-12-08, revised 2026-12-09 after the two-read build
 
 ## 1. The task being measured
 
@@ -47,7 +47,7 @@ Modeled: what a full human session costs, with the arithmetic written out so eac
 
 ## 5. Headline, and where each number comes from
 
-Fourteen minutes for a full first pass, against four hours twenty-five by hand: a saving of about 95 percent, with 1.5 to 2.2 seconds of actual compute per brief, zero model calls and zero runtime cost.
+Fourteen minutes for a full first pass, against four hours twenty-five by hand: a saving of about 95 percent, with under 0.3 seconds of machine compute on a cold page load and about 0.1 seconds warm, zero model calls and zero runtime cost.
 
 Fourteen and two hundred seventy are estimates, built in section 6 from step-level assumptions that are printed in the open. The seconds are measurements, from runs in section 5.1. The label appears next to each number where it is used, because a judge should not have to guess which is which.
 
@@ -55,15 +55,15 @@ Fourteen and two hundred seventy are estimates, built in section 6 from step-lev
 
 Three cases run on 2026-12-08 against the deployed build, each driven from the first answer to the exported brief. Human reading time is excluded, because a script did the clicking.
 
-| Case | Band returned | Claims | Brief, characters | Submit to brief, seconds |
+| Case | Band returned | Claims | Brief, characters | Click to review, seconds |
 |---|---|---|---|---|
-| P1 CardioSight Home ECG | Class II | 7 | 3,752 | 2.24 |
-| P2 DermaSeal sterile dressing | Class II | 7 | 3,841 | 2.24 |
-| P3 HemoScreen blood screening kit | Class III | 7 | 3,671 | 1.52 |
+| P1 CardioSight Home ECG | Class II | 7 | 3,752 | 0.29 cold, 0.08 warm |
+| P2 DermaSeal sterile dressing | Class II | 7 | 3,841 | under 0.10 warm |
+| P3 HemoScreen blood screening kit | Class III | 7 | 3,671 | under 0.10 warm |
 
 In all three runs: model calls 0, runtime cost 0, network requests 0 with the free model switched off, claims reviewed 7 of 7 before export unlocked.
 
-Of the time shown, 1.1 seconds is a deliberate pause before the review screen so the reviewer sees the work being assembled, not computation. The rule engine itself finishes in under 50 milliseconds.
+The earlier build held the review screen for 1.1 seconds so the work looked deliberate. That pause is gone. The cold number includes building the 3,022-row index; the warm number is rule read, catalogue read, reconciliation, seven claims and the trace. The rule read itself is under 1 millisecond.
 
 The three bands agree with the hypotheses written before the runs: an ECG patch lands in Class II once its active status is counted, a sterile dressing stays in Class II, and a blood-screening reagent is pulled to Class III by the IVD hard rule rather than by points. Each brief carries the tool's own confidence label and a line telling the reviewer to confirm against the current catalogue; the output is a first pass, not a ruling.
 

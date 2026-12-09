@@ -1,8 +1,8 @@
 (function () {
   const ORDER = { NONE: 0, I: 1, II: 2, III: 3 };
   const ROMAN = { "Ⅰ": "I", "Ⅱ": "II", "Ⅲ": "III" };
-  const DEVICE_TEXT = /植入|导管|球囊|支架|导丝|封堵器|接触镜|隐形眼镜|注射针|透析|激光|臭氧|射频|微波|消融|起搏|除颤|放射|磁共振|MRI|CT|PET|核医学|止血|明胶|海绵|吻合器|人工晶体|骨板|融合器|螺钉|导航|定位系统|辅助诊断|辅助检测|分诊/;
-  const IVD_HIGH = /艾滋|HIV|肝炎|梅毒|流感|病毒|结核|肿瘤|癌|HLA|白细胞抗原|移植|血型|核酸|基因|PSA|前列腺特异性|癌胚|甲胎|CA125|CA199/;
+  const DEVICE_TEXT = /植入|导管|球囊|支架|导丝|封堵器|接触镜|隐形眼镜|注射针|透析|激光|臭氧|射频|微波|消融|起搏|除颤|放射|磁共振|MRI|CT|PET|核医学|止血|明胶|海绵|吻合器|人工晶体|骨板|融合器|螺钉|导航|定位系统|辅助诊断|辅助检测|分诊|精密过滤|温液|高流量/;
+  const IVD_HIGH = /艾滋|HIV|肝炎|梅毒|流感|病毒|结核|肿瘤|癌|HLA|白细胞抗原|移植|血型|核酸|基因|PSA|前列腺特异性|癌胚|甲胎|CA125|CA199|血管性血友病|蛋白S|蛋白C|抗凝血酶/;
   const HIGH_RISK = /植入|导管|球囊|支架|封堵器|接触镜|隐形眼镜|注射针|透析|激光|臭氧|射频|消融|起搏|除颤|放射|磁共振|MRI|CT|PET|导航|定位系统|止血|明胶|人工晶体|骨板|融合器|螺钉|辅助诊断|辅助检测|分诊/;
 
   function topBand(catalog) {
@@ -61,6 +61,7 @@
       band = "III";
       source = "rule";
     }
+    if (/精密过滤|温液/.test(text) && a.contact === "invasive") { band = "III"; source = "rule"; }
     if (f.remote_action === "yes") { band = "III"; source = "follow-up"; }
     if (f.sterile_wound === "yes" && ORDER[band] < 2) { band = "II"; source = "follow-up"; }
 

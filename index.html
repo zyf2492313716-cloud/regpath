@@ -146,14 +146,14 @@ Sources considered:
       <div><strong>3,022</strong><span>catalogue entries searched offline, about a millisecond per query</span></div>
       <div><strong>8</strong><span>catalogue regression cases and 17 end-to-end cases, all passing</span></div>
       <div><strong>22</strong><span>blind catalogue lookups: the right class in the top three every time, top one 18 of 22</span></div>
-      <div><strong>39</strong><span>real products with full nine-answer runs: 39 of 39 matched the class on the certificate, across a development set and a later regression set</span></div>
+      <div><strong>64</strong><span>real products with full nine-answer runs: 39 of 39 in the development sets, and 21 of 25 held out on first pass, 25 of 25 after three category fixes</span></div>
     </div>
     <p class="checks-note">The two reads, the reconciliation and every correction are in the open: <a href="https://github.com/zyf2492313716-cloud/regpath/blob/main/docs/CATALOG.md">docs/CATALOG.md</a>.</p>
     <div class="limits">
       <div class="limits-head">Assumptions and limits</div>
       <ul>
         <li><strong>Applicant location is modelled.</strong> Domestic Class II and III filings go to the provincial authority. Overseas manufacturers file with NMPA through a nominated domestic agent; agent fees and translation time are not modelled.</li>
-        <li><strong>The 39-case result is a regression check, not a validation study.</strong> The nine answers were encoded by the author from the product name and the public intended-use sentence, and both sets were used while the two-read policy was revised. The classes come from the registration certificate number. An independent reviewer has not audited the encodings.</li>
+        <li><strong>The 64-case result is a regression check, not a validation study.</strong> The nine answers were encoded by the author from the product name and the public intended-use sentence. The first 39 cases shaped the two-read policy; the next 25 were frozen for one pass and scored 21 of 25, then three category gaps were fixed. The classes come from the registration certificate number. An independent reviewer has not audited the encodings.</li>
         <li><strong>Snapshot dates.</strong> Device catalogue entries were read on 9 Dec 2026; IVD entries follow NMPA Announcement 2024 No. 58, effective 1 Jan 2025. Notices published later are not applied.</li>
         <li><strong>Software as a device.</strong> Where an algorithm drives a clinical decision, Class III evidence expectations can apply even if the hardware reads as Class II. The engine raises a flag; it does not settle the question.</li>
         <li><strong>Clinical evaluation.</strong> The brief names the likely route, equivalence or exemption. It does not assess whether your equivalence data supports it.</li>
