@@ -20,6 +20,8 @@ RegPath covers that first pass and stops there. It gives a founder something to 
 
 Nine questions: intended use, physical form, patient contact, whether the device needs power to work, who operates it, public claims, sterility, IVD use, and a plain description of the product.
 
+When two answers point at different classes, the tool stops and asks up to three follow-up questions, each labelled with the conflict that triggered it: a passive implant with no stated duration, a treatment claim with no patient contact, a sterile product with no stated contact. The answers are written into the audit trail and can move the band.
+
 A deterministic rule engine weighs the answers and applies two hard guards, one for implants and one for blood-screening IVD. It returns seven claims: whether the product is a device at all, the likely class band, the pathway and the competent authority, the dossier checklist for that band, an indicative timeline, the risks that usually sink a filing in that band, and the questions the founder has to settle first.
 
 Each claim carries its reasoning and a confidence level, then the tool stops. The founder accepts, edits or rejects all seven. Export stays disabled until nothing is left unresolved, and a rejected claim is printed as rejected in the brief, so it cannot quietly disappear.
