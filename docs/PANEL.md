@@ -44,6 +44,6 @@ The limits block now names agent fees and translation as unmodelled. Specimen lo
 
 ## What it did not settle
 
-No one on this panel has signed a filing, read a full dossier or run the tool on their own product. That is still the gap the judges will see under Validation. The next honest step is three real founders using it on a live product and one RA reviewer checking a single brief line by line.
+The panel is adversarial, not evidentiary. No profile ran the tool on its own product, and no RA reviewer has checked a brief line by line. That is still the gap judges will see under Validation. The next honest step is three real founders using it on a live product and one RA reviewer checking a single brief.
 
-Profiles were briefed and run as structured role-play. They are adversarial pre-mortems, not interviews, and no name here belongs to a real person.
+Profiles were briefed and run as structured role-play on 9 Dec 2026. The names are fictional and the verbatims are edited for length.
