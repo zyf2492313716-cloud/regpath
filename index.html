@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RegPath - NMPA pathway brief for medtech founders</title>
-<meta name="description" content="Answer eight questions about intended use and get a China NMPA pathway brief: likely class, authority, dossier checklist, timeline and the questions a reviewer will ask next. Free, runs in the browser.">
-<meta property="og:title" content="RegPath - a China NMPA pathway brief in three minutes">
+<meta name="description" content="Answer eight questions about intended use and get a China NMPA pathway brief: likely class, authority, dossier checklist, timeline and the questions to settle before you file. Free, runs in the browser.">
+<meta property="og:title" content="RegPath - a China NMPA pathway brief in minutes">
 <meta property="og:description" content="Likely device class, the authority that accepts the filing, a dossier checklist and the questions to settle before you file. Every claim is reviewed by you before the brief exports.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://zyf2492313716-cloud.github.io/regpath/">
@@ -25,8 +25,8 @@
   <section id="s-landing" class="section active">
     <div class="hero">
       <div class="eyebrow">For medtech founders taking a product into China</div>
-      <h1>Know what NMPA will ask for, before you build the next version.</h1>
-      <p>Answer eight questions about intended use. In about three minutes you get the class you are likely to land in, the authority that accepts the filing, a dossier checklist, an indicative timeline, and the questions a reviewer will ask next. Every claim arrives with its reasoning and has to be accepted, edited or rejected before the brief can leave the tool.</p>
+      <h1>See your likely NMPA class and dossier gaps, before you build the next version.</h1>
+      <p>Answer eight questions about intended use. In a few minutes you get the class you are likely to land in, the authority that accepts the filing, a dossier checklist, an indicative timeline, and the questions to settle before you file. Every claim arrives with its reasoning and has to be accepted, edited or rejected before the brief can leave the tool.</p>
       <div class="cta-row">
         <button class="btn btn-primary" id="startBtn">Start a pathway brief</button>
         <button class="btn btn-ghost" id="sampleJump">See a real sample brief</button>
@@ -54,8 +54,8 @@
     </div>
 
     <details class="sample-block" id="sampleBlock">
-      <summary>Sample output: a wrist-worn ECG patch, unedited</summary>
-      <p class="sample-intro">This is what the tool produced for a fictional consumer ECG patch, with every claim accepted. Same rule engine, same wording you would get. Read it before you type anything into the form.</p>
+      <summary>Sample output: a wrist-worn ECG patch, one claim edited</summary>
+      <p class="sample-intro">This is what the tool produced for a fictional consumer ECG patch. Six claims were accepted as written, the authority line was edited before export, and the review log shows both. Read it before you type anything into the form.</p>
       <pre class="sample" id="sampleText"># RegPath brief - CardioSight Home ECG
 
 _Prepared 9 Dec 2026 with a deterministic rule engine and a human review checkpoint._
@@ -69,7 +69,7 @@ The intended use, the form of the product and how it contacts the body all point
 ## Classification and pathway
 Most likely tier: **Class II, registration (注册)**
 
-Authority: Provincial Medical Products Administration
+Authority: Provincial Medical Products Administration. A QMS inspection applies to Class II and III, so budget for it before filing.
 
 Pathway: Registration with the provincial authority, including technical review and a quality management system inspection.
 
@@ -78,9 +78,9 @@ Why: It monitors a condition or vital sign, a mid-weight clinical use. Surface c
 Boundary flags: Lay-user operation: usability testing and lay-readable labelling should be planned early.
 
 ## Catalog precedents
-- 07-03-01 心电测量、分析设备 (Class Ⅱ)
-- 21-03-02 生理信号处理软件 (Class Ⅱ)
 - 07-10-03 体表电极 (Class Ⅱ)
+- 07-03-01 心电测量、分析设备 (Class Ⅱ)
+- 07-10-07 心电导联线 (Class Ⅰ)
 
 ## Dossier checklist
 - Registration application form and applicant qualifications
@@ -111,7 +111,7 @@ Typically nine to eighteen months end to end, including testing, clinical evalua
 ## Human review log
 - Regulatory status: Accepted (9 Dec 2026)
 - Classification: Accepted (9 Dec 2026)
-- Pathway: Accepted (9 Dec 2026)
+- Pathway: Edited and accepted (9 Dec 2026)
 - Dossier: Accepted (9 Dec 2026)
 - Timeline: Accepted (9 Dec 2026)
 - Risks: Accepted (9 Dec 2026)
@@ -137,6 +137,13 @@ Sources considered:
     </details>
 
     <div class="note">How it works: eight questions about intended use, form, patient contact, energy, users, claims, sterility and IVD use feed a deterministic rule engine. If two answers point at different classes, it asks up to three follow-up questions and prints the conflict that triggered each one. The engine then produces seven claims. You review each one at a checkpoint, and only then does the brief export.</div>
+
+    <div class="checks">
+      <div><strong>3,022</strong><span>catalogue entries searched offline, about a millisecond per query</span></div>
+      <div><strong>8</strong><span>regression cases on catalogue matching, all passing</span></div>
+      <div><strong>1</strong><span>recorded correction: an ECG patch moved from Class III to Class II after the power question was rewritten</span></div>
+    </div>
+    <p class="checks-note">The rule weights and every correction are in the open: <a href="https://github.com/zyf2492313716-cloud/regpath/blob/main/docs/CATALOG.md">docs/CATALOG.md</a>.</p>
   </section>
 
   <section id="s-intake" class="section">
@@ -159,7 +166,7 @@ Sources considered:
 
     <div class="actions">
       <button class="btn btn-primary" id="runBtn" disabled>Build the brief</button>
-      <span style="color:#7a8797;font-size:13px;">Nine questions, plus up to three follow-ups when the answers point at two different classes. Nothing leaves the browser.</span>
+      <span style="color:#7a8797;font-size:13px;">Eight questions, plus up to three follow-ups when answers point to conflicting classes. Nothing leaves the browser.</span>
     </div>
   </section>
 

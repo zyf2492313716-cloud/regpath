@@ -448,7 +448,15 @@
     lines.push("## Classification and pathway");
     lines.push("Most likely tier: **" + b.name + "**");
     lines.push("");
-    lines.push("Authority: " + b.authority);
+    const pathClaim = state.claims.find((c) => c.id === "path");
+    const pathDecision = pathClaim ? state.decisions[pathClaim.id] : null;
+    let authority = b.authority;
+    if (pathClaim && pathDecision === "edit" && state.edits[pathClaim.id]) {
+      authority = state.edits[pathClaim.id].replace(/^Competent authority:\s*/i, "");
+    } else if (pathClaim && pathDecision === "reject") {
+      authority = "REJECTED BY REVIEWER. Confirm the competent authority before reliance: " + b.authority;
+    }
+    lines.push("Authority: " + authority);
     lines.push("");
     lines.push("Pathway: " + b.pathway);
     lines.push("");
