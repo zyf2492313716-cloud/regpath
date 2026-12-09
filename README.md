@@ -29,6 +29,7 @@ That is 3,022 entries in one BM25 index: about 85 ms to build, about 1 ms per qu
 
 ```bash
 node test/catalog.mjs
+node test/blind.mjs
 ```
 
 ## Why it is free at runtime
@@ -68,6 +69,7 @@ ivd.js                IVD reagent catalogue index, 1,852 entries
 retrieval.js          BM25 search over both catalogues
 app.js                rule engine, claim builder, checkpoint, export
 test/catalog.mjs      regression cases for catalogue matching
+test/blind.mjs        held-out check against 22 real NMPA approvals
 tools/                scrape and rebuild scripts for the catalogue files
 assets/architecture.svg
 docs/                 AI disclosure, time-saved report, human judgment, responsible AI,
