@@ -580,6 +580,30 @@
     show("s-brief");
   }
 
+  const SAMPLE = {
+    name: "CardioSight Home ECG",
+    description: "A wrist-worn patch that records a single-lead ECG for up to 14 days and flags possible atrial fibrillation for a cardiologist to confirm. Consumers wear it at home; clinicians read the report.",
+    answers: { purpose: "monitor", form: "combined", contact: "surface_long", energy: "active", users: "lay", sterile: "non_sterile", ivd_use: "na", claims: "disease" }
+  };
+
+  function fillSample() {
+    state.answers = Object.assign({}, SAMPLE.answers);
+    state.decisions = {};
+    state.edits = {};
+    state.claims = [];
+    state.followups = {};
+    state.followDefs = [];
+    $("input#productName").value = SAMPLE.name;
+    $("textarea#description").value = SAMPLE.description;
+    document.querySelectorAll("#questions .option").forEach((o) => {
+      o.classList.toggle("sel", state.answers[o.dataset.q] === o.dataset.v);
+    });
+    updateGate();
+    show("s-intake");
+    progress(1);
+    $("#runBtn").click();
+  }
+
   function init() {
     renderQuestions();
     progress(1);
@@ -620,6 +644,29 @@
     $("#downloadMd").onclick = () => download("regpath-brief.md", $("#briefText").textContent);
     $("#downloadJson").onclick = () => download("regpath-audit.json", auditJson(), "application/json");
     $("#startBtn").onclick = () => { show("s-intake"); progress(1); };
+
+    const sampleRun = $("#sampleRun");
+    if (sampleRun) sampleRun.onclick = fillSample;
+
+    const sampleJump = $("#sampleJump");
+    if (sampleJump) sampleJump.onclick = () => {
+      const block = $("#sampleBlock");
+      if (!block) return;
+      block.open = true;
+      block.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+
+    const fbCopy = $("#fbCopy");
+    if (fbCopy) fbCopy.onclick = async () => {
+      const addr = "26211020087@m.fudan.edu.cn";
+      try {
+        await navigator.clipboard.writeText(addr);
+        fbCopy.textContent = "Copied";
+        setTimeout(() => { fbCopy.textContent = "Copy the address"; }, 1800);
+      } catch (err) {
+        window.location.href = "mailto:" + addr + "?subject=RegPath%20feedback";
+      }
+    };
 
     $("#modelBtn").onclick = () => $("#modelModal").classList.add("show");
     $("#modelClose").onclick = () => $("#modelModal").classList.remove("show");

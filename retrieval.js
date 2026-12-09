@@ -7,6 +7,10 @@
   const GENERIC = ["诊断", "治疗", "监护", "预防", "保健", "体表", "有源", "无源", "家用", "临床",
     "无菌", "疾病", "软件", "长时", "时间", "成人", "儿童", "患者", "接触", "贴片", "穿戴", "一次"];
 
+  const SYN = { "心电图": "心电", "创面": "伤口", "敷贴": "敷料", "血筛": "血液 筛查",
+    "输血": "血液 血型", "基因": "核酸", "人工智能": "算法 软件", "辅助诊断": "诊断 软件",
+    "血糖": "葡萄糖", "心脏支架": "支架 植入", "针头": "针" };
+
   function tok(s) {
     s = String(s || "").toLowerCase();
     const out = [];
@@ -26,7 +30,7 @@
       const toks = tok(text);
       const tf = Object.create(null);
       toks.forEach((t) => { tf[t] = (tf[t] || 0) + 1; });
-      return { r, tf, len: toks.length };
+      return { r, tf, len: toks.length, hay: r.n + " " + alias };
     });
     const df = Object.create(null);
     docs.forEach((d) => { for (const t in d.tf) df[t] = (df[t] || 0) + 1; });
@@ -37,7 +41,10 @@
 
   function search(query, k) {
     if (!idx) build();
-    const q = tok(query);
+    let qs = String(query || "");
+    Object.keys(SYN).forEach((key) => { qs = qs.split(key).join(" " + SYN[key] + " "); });
+    const q = tok(qs);
+    const segs = qs.split(/[\s,，、。;；:：()（）\/]+/).filter((x) => x.length >= 2);
     if (!q.length) return [];
     const uniq = Array.from(new Set(q));
     const core = uniq.filter((t) => GENERIC.indexOf(t) < 0);
@@ -56,6 +63,13 @@
         core.forEach((t) => { if (d.tf[t]) hit++; });
         s *= 1 + 1.6 * (hit / core.length);
         if (core.length >= 4 && hit < 2) s *= 0.35;
+        let inName = 0, inEx = 0;
+        segs.forEach((seg) => {
+          if (d.hay.indexOf(seg) >= 0) inName++;
+          else if ((d.r.e || "").indexOf(seg) >= 0) inEx++;
+        });
+        if (inName) s *= 1 + 0.6 * Math.min(inName, 3);
+        if (inEx) s *= 1 + 0.25 * Math.min(inEx, 2);
       }
       return { s, r: d.r };
     }).filter((x) => x.s > 0).sort((a, b2) => b2.s - a.s);

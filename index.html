@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RegPath - NMPA pathway brief for medtech founders</title>
-<meta name="description" content="Answer nine questions about intended use and get a China NMPA pathway brief: likely class, authority, dossier checklist, timeline and the questions a reviewer will ask next. Free, runs in the browser.">
+<meta name="description" content="Answer eight questions about intended use and get a China NMPA pathway brief: likely class, authority, dossier checklist, timeline and the questions a reviewer will ask next. Free, runs in the browser.">
 <meta property="og:title" content="RegPath - a China NMPA pathway brief in three minutes">
 <meta property="og:description" content="Likely device class, the authority that accepts the filing, a dossier checklist and the questions to settle before you file. Every claim is reviewed by you before the brief exports.">
 <meta property="og:type" content="website">
@@ -19,19 +19,19 @@
       <div class="brand">Reg<span>Path</span></div>
       <div class="tagline">A first pass on China device regulation, reviewed by you before it counts</div>
     </div>
-    <button class="btn btn-ghost btn-small" id="modelBtn">Free model settings</button>
+    <button class="btn btn-ghost btn-small" id="modelBtn">Optional: your own model</button>
   </header>
 
   <section id="s-landing" class="section active">
     <div class="hero">
       <div class="eyebrow">For medtech founders taking a product into China</div>
       <h1>Know what NMPA will ask for, before you build the next version.</h1>
-      <p>Answer nine questions about intended use. In about three minutes you get the class you are likely to land in, the authority that accepts the filing, a dossier checklist, an indicative timeline, and the questions a reviewer will ask next. Every claim arrives with its reasoning and has to be accepted, edited or rejected before the brief can leave the tool.</p>
+      <p>Answer eight questions about intended use. In about three minutes you get the class you are likely to land in, the authority that accepts the filing, a dossier checklist, an indicative timeline, and the questions a reviewer will ask next. Every claim arrives with its reasoning and has to be accepted, edited or rejected before the brief can leave the tool.</p>
       <div class="cta-row">
         <button class="btn btn-primary" id="startBtn">Start a pathway brief</button>
         <button class="btn btn-ghost" id="sampleJump">See a real sample brief</button>
       </div>
-      <p class="fineprint">Free, no account, no API key. The product description never leaves your browser.</p>
+      <p class="fineprint">Free, no account, no API key. Nothing you type is sent anywhere unless you connect your own model.</p>
     </div>
 
     <div class="what">
@@ -109,21 +109,34 @@ Typically nine to eighteen months end to end, including testing, clinical evalua
 - Decide whether you will seek a classification definition ruling before filing.
 
 ## Human review log
-Seven claims, all accepted by the reviewer. The export stayed locked until the last one was resolved.
+- Regulatory status: Accepted (9 Dec 2026)
+- Classification: Accepted (9 Dec 2026)
+- Pathway: Accepted (9 Dec 2026)
+- Dossier: Accepted (9 Dec 2026)
+- Timeline: Accepted (9 Dec 2026)
+- Risks: Accepted (9 Dec 2026)
+- Open questions: Accepted (9 Dec 2026)
 
 ## Runtime and cost
 - Model calls: 0
-- Estimated cost: ¥0
+- Estimated cost: 0 (no paid model, no paid credit)
 - Rule engine: deterministic, runs in the browser
 
 ## Disclaimer
-This brief is a structured first pass, not legal or regulatory advice. Classification and dossier requirements must be confirmed against the current NMPA Medical Device Classification Catalogue and the acceptance requirements of the competent authority.</pre>
+This brief is a structured first pass, not legal or regulatory advice. Classification and dossier requirements must be confirmed against the current NMPA Medical Device Classification Catalogue and the acceptance requirements of the competent authority. Every claim below is meant to be reviewed by a human before it is used.
+
+Sources considered:
+- Medical Devices Supervision and Administration Regulation, State Council Order No. 739, effective June 2021
+- Medical Device Classification Rules and the Medical Device Classification Catalogue, NMPA
+- Medical Device Registration and Record Filing Administration Measures, NMPA
+- Catalogue of medical devices exempt from clinical evaluation, NMPA
+- NMPA technical review guidance for software and active devices</pre>
       <div class="actions">
         <button class="btn btn-primary" id="sampleRun">Run this product myself</button>
       </div>
     </details>
 
-    <div class="note">How it works: nine questions about intended use, form, patient contact, energy, users, claims, sterility and IVD use feed a deterministic rule engine. If two answers point at different classes, it asks up to three follow-up questions and prints the conflict that triggered each one. The engine then produces seven claims. You review each one at a checkpoint, and only then does the brief export.</div>
+    <div class="note">How it works: eight questions about intended use, form, patient contact, energy, users, claims, sterility and IVD use feed a deterministic rule engine. If two answers point at different classes, it asks up to three follow-up questions and prints the conflict that triggered each one. The engine then produces seven claims. You review each one at a checkpoint, and only then does the brief export.</div>
   </section>
 
   <section id="s-intake" class="section">

@@ -18,6 +18,19 @@ A founder with a new device idea has to answer four questions before spending mo
 4. Stops at a human checkpoint. Every claim must be accepted, edited or rejected. The export button stays disabled until all seven are resolved.
 5. Exports a markdown brief plus a JSON audit trail containing the answers, every decision, the model calls and the runtime cost.
 
+## Grounded in the catalogues
+
+The rule engine is checked against the official NMPA catalogues, bundled into the page and searched offline:
+
+- Medical device classification catalogue: 1,170 codes across all 22 subdirectories.
+- IVD reagent catalogue, 2024 No. 58 announcement: 1,852 categories, codes `6840-xx-xxx`.
+
+That is 3,022 entries in one BM25 index: about 85 ms to build, about 1 ms per query, no network call. Each run prints the three closest precedents with code, name and class, and says so when none of them sits in the band the engine chose. Method, limits and regression cases are in `docs/CATALOG.md`.
+
+```bash
+node test/catalog.mjs
+```
+
 ## Why it is free at runtime
 
 The default build makes **zero model calls**. The rule engine is a few kilobytes of JavaScript and the knowledge base is a local JSON file, so the tool works offline, costs nothing, and cannot burn a paid credit. A free model is optional: point it at an OpenRouter free-tier model if you want a short generated narrative, and every call is written into the audit trail. There is no paid tier, no subscription and no server.
@@ -50,7 +63,12 @@ Or open `index.html` directly in a browser. Everything runs client-side.
 index.html            interface, four steps: landing, intake, review, brief
 styles.css            visual system
 data.js               knowledge base: bands, dossiers, timelines, pitfalls, questions
+catalog.js            device catalogue index, 1,170 entries
+ivd.js                IVD reagent catalogue index, 1,852 entries
+retrieval.js          BM25 search over both catalogues
 app.js                rule engine, claim builder, checkpoint, export
+test/catalog.mjs      regression cases for catalogue matching
+tools/                scrape and rebuild scripts for the catalogue files
 assets/architecture.svg
 docs/                 AI disclosure, time-saved report, human judgment, responsible AI,
                       Devpost project copy, demo script
