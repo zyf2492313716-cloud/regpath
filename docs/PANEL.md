@@ -42,6 +42,14 @@ The limits block now names agent fees and translation as unmodelled. Specimen lo
 - A limits block covering judgment weights, catalogue snapshot dates, unmodelled agent and translation costs, and unassessed equivalence.
 - A sample intro that states the fictional product is filed by a Chinese manufacturer, which is why the provincial route is correct there.
 
+## Line-by-line pass
+
+Chen Wei then read the sample brief in three slices and marked each section keep, fix or delete.
+
+Adopted: the Class II timeline widened to twelve to twenty-four months with a note on deficiency notices; the catalogue section renamed Closest catalogue entries with a warning that electrodes and leads can outrank the device itself; the review log relabelled as founder checkpoints; the disclaimer now asks for qualified regulatory review; the software risk bullet names cybersecurity and algorithm validation.
+
+Not adopted: renaming the authority to a fixed province, because the competent authority follows where the filer is registered, not the product; and deleting the accessory rows, because they are the nearest index rows and the caveat now explains why they appear.
+
 ## What it did not settle
 
 The panel is adversarial, not evidentiary. No profile ran the tool on its own product, and no RA reviewer has checked a brief line by line. That is still the gap judges will see under Validation. The next honest step is three real founders using it on a live product and one RA reviewer checking a single brief.
