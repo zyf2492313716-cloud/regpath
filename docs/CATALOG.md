@@ -16,7 +16,15 @@ Tokenisation is character bigrams inside whitespace and punctuation boundaries, 
 
 Scoring is BM25 with k1 1.2 and b 0.75. Product names count four times, examples twice, intended use twice, description once. A small alias table maps 敷贴 to 敷料 and 创面 to 伤口. A synonym pass rewrites clinical phrasing into catalogue wording before tokenising, for example 心电图 to 心电, 血糖 to 葡萄糖, 人工智能 to 算法 软件, 输血 to 血液 血型. Matches on the printed product name get a bonus over matches scattered through the description, so a reagent named 葡萄糖检测试剂 outranks a row that merely mentions glucose. The engine returns the top three entries and prints a warning when none of them sits in the band the rule engine chose; when one does match, the note names it and flags the entries that run higher.
 
-Cost: under 0.1 s to build the index once for all 3,017 entries, about 1 ms per query, in the browser, with no network call.
+Cost: about 0.25 s to build the index once for all 3,022 entries on a cold page load, about 1 ms per query after that, and under 1 ms for the rule read, in the browser, with no network call.
+
+## Two reads, one decision
+
+The first build used a weighted sum and a catalogue lookup as two separate outputs. It could print a band and a set of precedents that disagreed, then leave the founder to resolve the gap. The second build makes the disagreement part of the classification.
+
+The rule read weighs the nine answers and applies hard triggers for implants, blood screening, infectious or genetic IVD markers, and active treatment devices that act inside the body. The catalogue read takes the nearest precedent and asks whether the top three agree. A reconciliation step takes the higher class only when the description carries a high-risk term (implant, catheter, balloon, stent, occluder, contact lens, injection needle, dialysis, laser, ozone, ablation, navigation, imaging, assisted diagnosis). Otherwise the rule read stands and the difference is printed. A follow-up pair can still move the result, and every step is written into the trace on the review page.
+
+This is conservative by design: a first pass should not under-class a product. It also means the tool can be wrong upward. The high-pressure contrast injector case is one: the catalogue puts two nearby entries in Class III, the registration is Class II, and the reconciliation keeps Class II because the description carries no high-risk term.
 
 ## Regression cases
 
@@ -44,6 +52,14 @@ Cost: under 0.1 s to build the index once for all 3,017 entries, about 1 ms per 
 ## Refreshing
 
 `tools/scrape_catalogue.py` re-runs the crawl and rewrites `/tmp/catalog.jsonl`; `tools/build_catalog.py` rebuilds `catalog.js` from that file. Both are kept in the repo so the data can be refreshed without hand editing.
+
+## End-to-end check, not just lookup
+
+The name-only blind check above tests retrieval. It does not test whether nine answers plus a description reach the right class. A second harness, `test/e2e.mjs`, encodes all nine answers for 22 real products from the November and December 2025 approval notices, runs the same rule read and catalogue read as the page, and compares the output with the certificate class.
+
+On 9 December 2026 the 22-case set scored 22 of 22. That set was used while the two-read policy was written, so it is a development set, not a clean hold-out. A second set of 17 products from the 17 December notice was then encoded the same way. The first pass scored 16 of 17; the one miss was a surgical navigation system whose description contained no term the rule read recognised. Adding navigation and assisted-diagnosis terms to the high-risk list fixed it, which means that set is now a regression check too, not an unbiased estimate. Current result: 17 of 17.
+
+The limits are plain. The nine answers were encoded by the author from the product name and the public intended-use sentence, not by an independent regulatory reviewer. The classes come from the registration certificate number. Both sets are small. The useful claim is narrower than a validation study: with the same inputs the page reaches the certificate class on these 39 products, and the misses that remain are listed rather than averaged away.
 
 ## Blind check on real registrations
 

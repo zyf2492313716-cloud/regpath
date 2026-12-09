@@ -13,11 +13,11 @@ A founder with a new device idea has to answer four questions before spending mo
 ## What RegPath does
 
 1. Asks nine determinants: purpose, form, patient contact, energy delivery, operator, public claims, sterility, IVD use, and a plain-language description.
-2. Runs a deterministic rule engine that weighs those determinants and applies hard guards for implants and blood-screening IVDs.
+2. Runs two independent reads. A rule read weighs the determinants and applies hard triggers for implants, blood screening, high-risk IVD markers and active treatment devices. A catalogue read takes the nearest NMPA precedents. A reconciliation step keeps the higher class only when the description carries a high-risk term; otherwise the rule read stands and the gap is printed.
 3. Produces seven claims, each with a confidence level and the reasoning behind it: regulatory status, classification tier, pathway and authority, dossier checklist, indicative timeline, recurring risks, and open questions.
 4. Stops at a human checkpoint. Every claim must be accepted, edited or rejected. The export button stays disabled until all seven are resolved.
 5. Exports a markdown brief plus a JSON audit trail containing the answers, every decision, the model calls and the runtime cost.
-6. Prints a seven-step run trace on the review page (intake, rule pass, catalogue search, conflict check, revision, brief, self-check) and a three-item pivot list naming what would move the band.
+6. Prints a seven-step run trace on the review page (intake, rule read, catalogue read, reconciliation, follow-up, brief, self-check) and a three-item pivot list naming what would move the band.
 
 ## Grounded in the catalogues
 
@@ -26,11 +26,13 @@ The rule engine is checked against the official NMPA catalogues, bundled into th
 - Medical device classification catalogue: 1,170 codes across all 22 subdirectories.
 - IVD reagent catalogue, 2024 No. 58 announcement: 1,852 categories, codes `6840-xx-xxx`.
 
-That is 3,022 entries in one BM25 index: about 85 ms to build, about 1 ms per query, no network call. Each run prints the three closest precedents with code, name and class, and says so when none of them sits in the band the engine chose. Method, limits and regression cases are in `docs/CATALOG.md`.
+That is 3,022 entries in one BM25 index: about 0.25 s to build on a cold page load, about 1 ms per query, no network call. Each run prints the three closest precedents with code, name and class, and says so when none of them sits in the band the engine chose. Method, limits and regression cases are in `docs/CATALOG.md`.
 
 ```bash
 node test/catalog.mjs
 node test/blind.mjs
+node test/e2e.mjs
+node test/validation.mjs
 ```
 
 ## Why it is free at runtime
@@ -68,9 +70,12 @@ data.js               knowledge base: bands, dossiers, timelines, pitfalls, ques
 catalog.js            device catalogue index, 1,170 entries
 ivd.js                IVD reagent catalogue index, 1,852 entries
 retrieval.js          BM25 search over both catalogues
-app.js                rule engine, claim builder, checkpoint, export
+engine.js             pure two-read classifier, usable from Node and the browser
+app.js                claim builder, checkpoint, export
 test/catalog.mjs      regression cases for catalogue matching
-test/blind.mjs        held-out check against 22 real NMPA approvals
+test/blind.mjs        name-only check against 22 real NMPA approvals
+test/e2e.mjs          nine-answer check against the same 22 approvals
+test/validation.mjs   seventeen-product regression set from the 17 December notice
 tools/                scrape and rebuild scripts for the catalogue files
 assets/architecture.svg
 docs/                 AI disclosure, time-saved report, human judgment, responsible AI,

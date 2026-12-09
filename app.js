@@ -165,7 +165,7 @@
 
   function renderCatalog() {
     const panel = $("#catalogPanel");
-    const items = state.catalog || [];
+    const items = (state.catalog || []).slice(0, 3);
     if (!items.length) { panel.innerHTML = ""; return; }
     const map = { III: "Ⅲ", II: "Ⅱ", I: "Ⅰ" };
     let html = '<div class="catalog"><div class="cap">Reference check · NMPA device and IVD catalogues, ' +
@@ -191,22 +191,21 @@
   }
 
   function buildTrace() {
-    const a = state.answers;
     const an = state.analysis;
     const f = state.followups || {};
-    const map = { III: "Ⅲ", II: "Ⅱ", I: "Ⅰ" };
-    const codes = (state.catalog || []).map((x) => x.c).join(", ");
-    const same = (state.catalog || []).some((x) => x.t === map[an.band]);
-    const asked = Object.keys(state.followups || {}).length;
+    const asked = Object.keys(f).length;
     const allAsked = state.followDefs.every((d) => f[d.id]);
     const signed = Object.keys(state.decisions || {}).length;
+    const cat = (state.catalog || []).slice(0, 3);
+    const codes = cat.map((x) => x.c + " " + x.t).join(", ");
+    const same = an.precedentBand && an.precedentBand === an.ruleBand;
     const steps = [
       { id: "intake", label: "Intake", detail: "One product name, one description, " + D.questions.length + " answers. No free-text form field was skipped.", status: "done" },
-      { id: "rules", label: "Rule pass", detail: "Determinants summed to " + an.score + " points. Draft band before any follow-up: Class " + an.draftBand + ".", status: "done" },
-      { id: "catalog", label: "Catalogue check", detail: "Searched 3,022 NMPA entries offline. Closest three: " + (codes || "none") + ". " + (same ? "At least one shares the draft band." : "None shares the draft band, so the gap is printed rather than hidden."), status: "done" },
-      { id: "conflict", label: "Conflict check", detail: state.followDefs.length ? state.followDefs.length + " determinant pair" + (state.followDefs.length > 1 ? "s" : "") + " disagreed. " + asked + " follow-up answer" + (asked === 1 ? "" : "s") + " on record." : "No determinant pair disagreed. No follow-up was needed.", status: allAsked || !state.followDefs.length ? "done" : "open" },
-      { id: "revise", label: "Revision", detail: !state.followDefs.length ? "No follow-up was needed, so the draft band stands." : (an.draftBand === an.band ? "Band unchanged after the follow-up; the draft held." : "Band moved from Class " + an.draftBand + " to Class " + an.band + " after the follow-up answer."), status: "done" },
-      { id: "brief", label: "Brief", detail: state.claims.length + " claims drafted. " + signed + " of " + state.claims.length + " signed off by the founder.", status: signed === state.claims.length ? "done" : "open" },
+      { id: "rules", label: "Rule read", detail: "Determinants summed to " + an.score + " points. The rule read lands on Class " + an.ruleBand + ".", status: "done" },
+      { id: "catalog", label: "Catalogue read", detail: cat.length ? "Top three of 3,022 entries: " + codes + ". The nearest precedent reads Class " + an.precedentBand + (an.precedentUnanimous ? " and all three agree." : ".") : "No catalogue row cleared the confidence threshold, so the rule read stands alone.", status: "done" },
+      { id: "reconcile", label: "Reconcile", detail: !an.precedentBand ? "No second read to reconcile against." : (same ? "Both reads landed on Class " + an.ruleBand + ", so no escalation was needed." : "Rule read Class " + an.ruleBand + ", precedent read Class " + an.precedentBand + ". The higher read, Class " + an.band + ", was kept for a conservative first pass."), status: "done" },
+      { id: "conflict", label: "Follow-up", detail: state.followDefs.length ? state.followDefs.length + " determinant pair" + (state.followDefs.length > 1 ? "s" : "") + " disagreed. " + asked + " follow-up answer" + (asked === 1 ? "" : "s") + " on record." : "No determinant pair disagreed. No follow-up was needed.", status: allAsked || !state.followDefs.length ? "done" : "open" },
+      { id: "brief", label: "Brief", detail: state.claims.length + " claims drafted" + (state.runMs ? " in " + state.runMs.toFixed(1) + " ms" : "") + ". " + signed + " of " + state.claims.length + " signed off by the founder.", status: signed === state.claims.length ? "done" : "open" },
       { id: "selfcheck", label: "Self-check", detail: an.pivots.length + " pivots that could change the answer are listed below the catalogue.", status: "done" }
     ];
     state.trace = steps;
@@ -243,16 +242,18 @@
     progress(2);
     setTimeout(() => {
       if (token !== state.runToken) return;
+      const t0 = performance.now();
+      state.catalog = window.RegPathCatalog ? window.RegPathCatalog.search(catalogQuery(), 5) : [];
       state.analysis = analyse();
-      state.catalog = window.RegPathCatalog ? window.RegPathCatalog.search(catalogQuery(), 3) : [];
       state.claims = buildClaims(state.analysis);
+      state.runMs = performance.now() - t0;
       buildTrace();
       renderCatalog();
       renderSelfCheck();
       renderReview();
       show("s-review");
       progress(3);
-    }, 1100);
+    }, 0);
   }
 
   function weightOf(qid, v) {
@@ -265,22 +266,6 @@
     let score = 0;
     D.questions.forEach((q) => { score += weightOf(q.id, a[q.id]); });
     return score;
-  }
-
-  function pickBand(a, f, score) {
-    let band;
-    if (a.purpose === "wellness" && a.claims === "wellness" && a.contact === "none" && !String(a.form).startsWith("ivd")) {
-      band = "NONE";
-    } else if (a.ivd_use === "blood" || a.contact === "implant" || f.implant_long === "yes" || f.active_implant === "yes" || score >= 11) {
-      band = "III";
-    } else if (score >= 4) {
-      band = "II";
-    } else if (score >= 1) {
-      band = "I";
-    } else {
-      band = "NONE";
-    }
-    return band;
   }
 
   function buildPivots(a) {
@@ -348,19 +333,13 @@
     }
     if (a.applicant === "overseas") flags.push("Overseas applicant: the filing goes to NMPA through a nominated domestic agent, and the dossier is translated.");
 
-    let band;
-    if (a.purpose === "wellness" && a.claims === "wellness" && a.contact === "none" && !String(a.form).startsWith("ivd")) {
-      band = "NONE";
-    } else if (a.ivd_use === "blood" || a.contact === "implant" || f.implant_long === "yes" || f.active_implant === "yes" || score >= 11) {
-      band = "III";
-    } else if (score >= 4) {
-      band = "II";
-    } else if (score >= 1) {
-      band = "I";
-    } else {
-      band = "NONE";
-    }
+    const read = window.RegPathEngine.classify(a, f, D, state.catalog, state.productName, state.description);
+    const band = read.band;
 
+    if (read.reason) reasons.unshift(read.reason);
+    if (read.precedentBand && read.precedentBand !== read.ruleBand) {
+      reasons.push("The nearest catalogue precedent reads Class " + read.precedentBand + ", while the rule read lands on Class " + read.ruleBand + ". Reconciliation kept Class " + read.band + ".");
+    }
     if (followReasons.length) reasons.push.apply(reasons, followReasons);
     if (state.followDefs.length && Object.keys(f).length) {
       reasons.push("The tool asked " + state.followDefs.length + " follow-up question" + (state.followDefs.length > 1 ? "s" : "") + " where the answers disagreed; every answer is in the audit trail.");
@@ -374,7 +353,13 @@
     }
     return {
       band,
-      draftBand: pickBand(state.answers, {}, scoreOf(state.answers)),
+      ruleBand: read.ruleBand,
+      precedentBand: read.precedentBand,
+      precedentCode: read.precedentCode,
+      precedentUnanimous: read.precedentUnanimous,
+      readSource: read.source,
+      readReason: read.reason,
+      draftBand: read.ruleBand,
       pivots: buildPivots(a),
       bandInfo: b,
       reasons,
@@ -383,7 +368,7 @@
       timeline: D.timelines[band],
       pitfalls: D.pitfalls[band] || [],
       openQuestions,
-      score
+      score: read.score
     };
   }
 

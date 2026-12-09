@@ -58,7 +58,7 @@
       <p class="sample-intro">This is what the tool produced for a fictional consumer ECG patch filed by a Chinese manufacturer. Six claims were accepted as written, the authority line was edited before export, and the review log shows both. Read it before you type anything into the form.</p>
       <pre class="sample" id="sampleText"># RegPath brief - CardioSight Home ECG
 
-_Prepared 9 Dec 2026, 09:00 with a deterministic rule engine and a human review checkpoint._
+_Prepared 9 Dec 2026, 09:00 with a two-read classifier and a human review checkpoint._
 
 ## Product snapshot
 A wrist-worn patch that records a single-lead ECG for up to 14 days and flags possible atrial fibrillation for a cardiologist to confirm. Consumers wear it at home; clinicians read the report.
@@ -140,20 +140,20 @@ Sources considered:
       </div>
     </details>
 
-    <div class="note">How it works: nine questions about intended use, form, patient contact, energy, users, claims, sterility, IVD use and where the manufacturer is based feed a deterministic rule engine. If two answers point at different classes, it asks up to three follow-up questions and prints the conflict that triggered each one. The engine then produces seven claims. You review each one at a checkpoint, and only then does the brief export.</div>
+    <div class="note">How it works: nine questions feed two independent reads. A rule read weighs intended use, contact, energy and claims and applies hard triggers for implants, blood screening and high-risk IVD markers. A catalogue read takes the nearest NMPA precedents and checks whether the top three agree. A reconciliation step keeps the higher class only when the description carries a high-risk term; otherwise the rule read stands and the gap is printed. If two answers point at different classes, the tool asks up to three follow-up questions and stores each answer in the audit trail. The trace shows every step. You review each claim at a checkpoint, and only then does the brief export.</div>
 
     <div class="checks">
       <div><strong>3,022</strong><span>catalogue entries searched offline, about a millisecond per query</span></div>
-      <div><strong>8</strong><span>regression cases on catalogue matching, all passing</span></div>
+      <div><strong>8</strong><span>catalogue regression cases and 17 end-to-end cases, all passing</span></div>
       <div><strong>22</strong><span>blind catalogue lookups: the right class in the top three every time, top one 18 of 22</span></div>
-      <div><strong>1</strong><span>recorded correction: an ECG patch moved from Class III to Class II after the power question was rewritten</span></div>
+      <div><strong>39</strong><span>real products with full nine-answer runs: 39 of 39 matched the class on the certificate, across a development set and a later regression set</span></div>
     </div>
-    <p class="checks-note">The rule weights and every correction are in the open: <a href="https://github.com/zyf2492313716-cloud/regpath/blob/main/docs/CATALOG.md">docs/CATALOG.md</a>.</p>
+    <p class="checks-note">The two reads, the reconciliation and every correction are in the open: <a href="https://github.com/zyf2492313716-cloud/regpath/blob/main/docs/CATALOG.md">docs/CATALOG.md</a>.</p>
     <div class="limits">
       <div class="limits-head">Assumptions and limits</div>
       <ul>
         <li><strong>Applicant location is modelled.</strong> Domestic Class II and III filings go to the provincial authority. Overseas manufacturers file with NMPA through a nominated domestic agent; agent fees and translation time are not modelled.</li>
-        <li><strong>Weights are judgement, not a published formula.</strong> Eight regression cases pin the mapping. They show the engine is consistent; they do not prove the weights are right.</li>
+        <li><strong>The 39-case result is a regression check, not a validation study.</strong> The nine answers were encoded by the author from the product name and the public intended-use sentence, and both sets were used while the two-read policy was revised. The classes come from the registration certificate number. An independent reviewer has not audited the encodings.</li>
         <li><strong>Snapshot dates.</strong> Device catalogue entries were read on 9 Dec 2026; IVD entries follow NMPA Announcement 2024 No. 58, effective 1 Jan 2025. Notices published later are not applied.</li>
         <li><strong>Software as a device.</strong> Where an algorithm drives a clinical decision, Class III evidence expectations can apply even if the hardware reads as Class II. The engine raises a flag; it does not settle the question.</li>
         <li><strong>Clinical evaluation.</strong> The brief names the likely route, equivalence or exemption. It does not assess whether your equivalence data supports it.</li>
@@ -287,6 +287,7 @@ Sources considered:
 <script src="ivd.js"></script>
 <script src="retrieval.js"></script>
 <script src="data.js"></script>
+<script src="engine.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
