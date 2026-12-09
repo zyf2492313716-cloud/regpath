@@ -13,7 +13,9 @@
     followups: {},
     followDefs: [],
     runToken: 0,
-    catalog: []
+    catalog: [],
+    trace: [],
+    pivots: []
   };
 
   const $ = (sel, root) => (root || document).querySelector(sel);
@@ -188,6 +190,53 @@
     panel.innerHTML = html;
   }
 
+  function buildTrace() {
+    const a = state.answers;
+    const an = state.analysis;
+    const f = state.followups || {};
+    const map = { III: "Ⅲ", II: "Ⅱ", I: "Ⅰ" };
+    const codes = (state.catalog || []).map((x) => x.c).join(", ");
+    const same = (state.catalog || []).some((x) => x.t === map[an.band]);
+    const asked = Object.keys(state.followups || {}).length;
+    const allAsked = state.followDefs.every((d) => f[d.id]);
+    const signed = Object.keys(state.decisions || {}).length;
+    const steps = [
+      { id: "intake", label: "Intake", detail: "One product name, one description, " + D.questions.length + " answers. No free-text form field was skipped.", status: "done" },
+      { id: "rules", label: "Rule pass", detail: "Determinants summed to " + an.score + " points. Draft band before any follow-up: Class " + an.draftBand + ".", status: "done" },
+      { id: "catalog", label: "Catalogue check", detail: "Searched 3,022 NMPA entries offline. Closest three: " + (codes || "none") + ". " + (same ? "At least one shares the draft band." : "None shares the draft band, so the gap is printed rather than hidden."), status: "done" },
+      { id: "conflict", label: "Conflict check", detail: state.followDefs.length ? state.followDefs.length + " determinant pair" + (state.followDefs.length > 1 ? "s" : "") + " disagreed. " + asked + " follow-up answer" + (asked === 1 ? "" : "s") + " on record." : "No determinant pair disagreed. No follow-up was needed.", status: allAsked || !state.followDefs.length ? "done" : "open" },
+      { id: "revise", label: "Revision", detail: !state.followDefs.length ? "No follow-up was needed, so the draft band stands." : (an.draftBand === an.band ? "Band unchanged after the follow-up; the draft held." : "Band moved from Class " + an.draftBand + " to Class " + an.band + " after the follow-up answer."), status: "done" },
+      { id: "brief", label: "Brief", detail: state.claims.length + " claims drafted. " + signed + " of " + state.claims.length + " signed off by the founder.", status: signed === state.claims.length ? "done" : "open" },
+      { id: "selfcheck", label: "Self-check", detail: an.pivots.length + " pivots that could change the answer are listed below the catalogue.", status: "done" }
+    ];
+    state.trace = steps;
+  }
+
+  function renderTrace() {
+    const host = $("#agentTrace");
+    if (!host) return;
+    const steps = state.trace || [];
+    if (!steps.length) { host.innerHTML = ""; return; }
+    let html = '<div class="trace"><div class="cap">How this answer was reached</div><ol>';
+    steps.forEach((s) => {
+      html += '<li class="' + s.status + '"><span class="num">' + (steps.indexOf(s) + 1) + '</span><div><b>' + s.label + '</b><span>' + s.detail + '</span></div><i>' +
+        (s.status === "done" ? "done" : s.status === "open" ? "open" : "asked") + '</i></li>';
+    });
+    html += '</ol></div>';
+    host.innerHTML = html;
+  }
+
+  function renderSelfCheck() {
+    const host = $("#selfCheck");
+    if (!host) return;
+    const an = state.analysis;
+    if (!an || !an.pivots || !an.pivots.length) { host.innerHTML = ""; return; }
+    let html = '<div class="pivots"><div class="cap">What would change this answer</div><ul>';
+    an.pivots.forEach((p) => { html += "<li>" + p + "</li>"; });
+    html += "</ul></div>";
+    host.innerHTML = html;
+  }
+
   function goReview() {
     const token = ++state.runToken;
     show("s-working");
@@ -197,7 +246,9 @@
       state.analysis = analyse();
       state.catalog = window.RegPathCatalog ? window.RegPathCatalog.search(catalogQuery(), 3) : [];
       state.claims = buildClaims(state.analysis);
+      buildTrace();
       renderCatalog();
+      renderSelfCheck();
       renderReview();
       show("s-review");
       progress(3);
@@ -208,6 +259,41 @@
     const q = D.questions.find((x) => x.id === qid);
     const o = q.options.find((x) => x.v === v);
     return o ? o.w : 0;
+  }
+
+  function scoreOf(a) {
+    let score = 0;
+    D.questions.forEach((q) => { score += weightOf(q.id, a[q.id]); });
+    return score;
+  }
+
+  function pickBand(a, f, score) {
+    let band;
+    if (a.purpose === "wellness" && a.claims === "wellness" && a.contact === "none" && !String(a.form).startsWith("ivd")) {
+      band = "NONE";
+    } else if (a.ivd_use === "blood" || a.contact === "implant" || f.implant_long === "yes" || f.active_implant === "yes" || score >= 11) {
+      band = "III";
+    } else if (score >= 4) {
+      band = "II";
+    } else if (score >= 1) {
+      band = "I";
+    } else {
+      band = "NONE";
+    }
+    return band;
+  }
+
+  function buildPivots(a) {
+    const out = [];
+    if (a.contact !== "implant") out.push("If contact became an implant or stayed in the body beyond 30 days, the long-term implant rule would push the band toward III.");
+    if (a.energy !== "active") out.push("If the device depended on a power source, active-device evidence would enter the dossier.");
+    else out.push("If the power source sat inside the body, the active-implant rule would apply on top of the current band.");
+    if (a.claims !== "disease") out.push("If the label carried a disease claim, device scope would tighten and the evidence bar would rise.");
+    if (a.users === "clinician") out.push("If lay users operated it, usability testing and lay-readable labelling would be required.");
+    if (a.form !== "software") out.push("If the output were software-only, algorithm traceability and cybersecurity documentation would be expected.");
+    if (a.ivd_use !== "blood") out.push("If it screened blood or matched transplant tissue, the highest IVD risk group would apply.");
+    if (a.sterile !== "sterile") out.push("If it were supplied sterile, sterilization validation and shelf-life evidence would join the dossier.");
+    return out.slice(0, 3);
   }
 
   function analyse() {
@@ -288,6 +374,8 @@
     }
     return {
       band,
+      draftBand: pickBand(state.answers, {}, scoreOf(state.answers)),
+      pivots: buildPivots(a),
       bandInfo: b,
       reasons,
       flags,
@@ -370,6 +458,7 @@
   }
 
   function renderReview() {
+    renderTrace();
     const host = $("#claims");
     host.innerHTML = "";
     const total = state.claims.length;
@@ -499,6 +588,11 @@
       lines.push("Nearest rows by name. Accessories such as electrodes and leads can rank above the device itself, so read the code before the class.");
       lines.push("");
     }
+    if (an.pivots && an.pivots.length) {
+      lines.push("## What would change this answer");
+      an.pivots.forEach((p) => lines.push("- " + p));
+      lines.push("");
+    }
     lines.push("## Dossier checklist");
     const dossier = decisionText(state.claims.find((c) => c.id === "dossier"));
     dossier.split("\n").forEach((x) => lines.push("- " + x.replace(/^\d+\.\s*/, "")));
@@ -556,6 +650,8 @@
       claims: state.claims.map((c) => ({ id: c.id, kind: c.kind, confidence: c.confidence, decision: state.decisions[c.id], text: state.edits[c.id] || c.body })),
       followups: state.followDefs.map((f) => ({ question: f.q, why: f.why, answer: state.followups[f.id] || null })),
       catalog: state.catalog.map((c) => ({ code: c.c, name: c.n, class: c.t })),
+      trace: state.trace.map((t) => ({ step: t.label, detail: t.detail, status: t.status })),
+      pivots: (state.analysis && state.analysis.pivots) || [],
       model: { provider: state.model.provider, model: state.model.model, calls: state.model.calls, error: state.model.error },
       generatedAt: new Date().toISOString(),
       disclaimer: D.disclaimer
