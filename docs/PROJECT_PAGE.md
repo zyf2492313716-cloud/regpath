@@ -18,7 +18,7 @@ RegPath covers that first pass and stops there. It gives a founder something to 
 
 ## What it does
 
-Nine questions: intended use, physical form, patient contact, whether the device needs power to work, who operates it, public claims, sterility, IVD use, and a plain description of the product.
+Nine questions: intended use, physical form, patient contact, whether the device needs power to work, who operates it, public claims, sterility, IVD use, and a plain description of the product. The questions and follow-ups can be answered in Chinese from the header toggle; the exported brief stays in English so a consultant and the filing can use it.
 
 When two answers point at different classes, the tool stops and asks up to three follow-up questions, each labelled with the conflict that triggered it: a passive implant with no stated duration, a treatment claim with no patient contact, a sterile product with no stated contact. The answers are written into the audit trail and can move the band.
 

@@ -26,7 +26,7 @@ The rule engine is checked against the official NMPA catalogues, bundled into th
 - Medical device classification catalogue: 1,170 codes across all 22 subdirectories.
 - IVD reagent catalogue, 2024 No. 58 announcement: 1,852 categories, codes `6840-xx-xxx`.
 
-That is 3,022 entries in one BM25 index: about 0.25 s to build on a cold page load, about 1 ms per query, no network call. Each run prints the three closest precedents with code, name and class, and says so when none of them sits in the band the engine chose. Method, limits and regression cases are in `docs/CATALOG.md`.
+That is 3,022 entries in one BM25 index: about 0.25 s to build on a cold page load, about 1 ms per query, no network call. Each run prints the three closest precedents with code, name and class, and says so when none of them sits in the band the engine chose. The nine questions and follow-ups have a Chinese toggle; claims and the exported brief stay in English for the consultant and the filing. Method, limits and regression cases are in `docs/CATALOG.md`.
 
 ```bash
 node test/catalog.mjs
@@ -80,6 +80,7 @@ test/validation.mjs   seventeen-product regression set from the 17 December noti
 test/holdout.mjs      twenty-five-product set frozen before the rules were touched; 21/25 first pass, 25/25 after three category fixes
 tools/                scrape and rebuild scripts for the catalogue files
 assets/architecture.svg
+assets/screen-zh.png     Chinese intake toggle, same run
 docs/                 AI disclosure, time-saved report, human judgment, responsible AI,
                       reviewer panel record, Devpost project copy, demo script
 ```

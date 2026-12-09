@@ -15,7 +15,8 @@
     runToken: 0,
     catalog: [],
     trace: [],
-    pivots: []
+    pivots: [],
+    lang: "en"
   };
 
   const $ = (sel, root) => (root || document).querySelector(sel);
@@ -37,16 +38,76 @@
     for (let i = 0; i < 4; i++) bar.appendChild(el("div", "dot" + (i < n ? " on" : "")));
   }
 
+
+  const Q_ZH = {
+    purpose: { label: "产品预期用途是什么？", hint: "按最接近的选项选。预期用途的措辞比技术本身更影响分类。",
+      options: ["诊断或辅助诊断", "治疗、缓解或替代", "监测病情或生命体征", "预防疾病", "仅保健、健身或生活方式", "科研使用，不用于临床"] },
+    form: { label: "产品是什么形态？", hint: "手机或云端软件只要预期用途属于医疗，就按器械监管。",
+      options: ["纯软件", "纯硬件", "软硬件组合", "体外诊断试剂或试剂盒", "体外诊断仪器或系统"] },
+    contact: { label: "它如何接触患者？", hint: "接触时间和侵入性是明确的分类要素。",
+      options: ["不接触患者", "体表接触，少于24小时", "体表接触，超过24小时", "有创，暂时进入体内", "植入或长期留置"] },
+    energy: { label: "它是有源器械吗，也就是需要供电才能工作？", hint: "传感器也算有源。即使不向人体输出能量，有源与否仍是分类要素。",
+      options: ["是，需要供电", "否，无源"] },
+    users: { label: "谁来操作？", hint: "非专业用户操作通常会带来可用性和风险负担。",
+      options: ["受训的临床人员", "患者或消费者", "两者都有"] },
+    sterile: { label: "是否无菌供应？", hint: "无菌屏障会把灭菌验证和无菌加工带进资料清单。",
+      options: ["是，无菌", "否，非无菌"] },
+    ivd_use: { label: "如果是体外诊断产品，用途是什么？", hint: "血液筛查和移植配型试剂按最高风险组处理。",
+      options: ["不是体外诊断", "血液筛查或移植配型", "其他诊断用途"] },
+    applicant: { label: "生产企业在哪？", hint: "进口器械通过境内代理人向国家药监局注册。境内二类、三类向省级药监部门注册。",
+      options: ["中国境内", "中国境外"] },
+    claims: { label: "你打算怎么公开描述它？", hint: "宣传语本身就能把保健产品拉进器械范围。",
+      options: ["预防、诊断或治疗疾病", "仅保健，不涉及疾病", "还没定"] }
+  };
+
+  const F_ZH = {
+    implant_long: { q: "它会在体内留置超过30天吗？", why: "植入且无电源。留置时间决定是否触发长期植入规则。",
+      options: ["是，30天及以上", "否，更早取出"] },
+    remote_action: { q: "它不接触人体也能作用于人体吗？", why: "治疗用途且不接触患者并不常见。如果能量、场或软件远程给药，档位会上移。",
+      options: ["是，能量、场或软件驱动", "否，只做信息提示"] },
+    sterile_wound: { q: "无菌是因为它接触破损皮肤或黏膜吗？", why: "无菌供应但没有说明接触部位，往往说明答案漏掉了接触方式。",
+      options: ["是，伤口或黏膜", "否，另有原因"] },
+    actual_claim: { q: "标签上最终会写哪类声称？", why: "保健用途配疾病声称，是产品落错档位最常见的原因。",
+      options: ["疾病声称", "仅保健"] },
+    active_implant: { q: "电源在体内吗？", why: "有源加植入。体内供电的有源植入物按最高档处理。",
+      options: ["是，电源植入体内", "否，体外供电"] }
+  };
+
+  const UI_TEXT = {
+    en: { tagline: "A first pass on China device regulation, reviewed by you before it counts",
+      intakeTitle: "Describe the product as it would be filed",
+      intakeLead: "Short answers are enough. The wording matters more than the technology, because intended use is what the reviewer reads first.",
+      productNameLabel: "Product name", descLabel: "What does it do, in plain words?",
+      descHint: "Write it the way you would say it to a clinician. Mention what it measures or changes, and who uses it.",
+      runBtn: "Build the brief", runNote: "Nine questions, plus up to three follow-ups when answers point to conflicting classes. Nothing leaves the browser.",
+      followTitle: "Your answers pulled in two directions", followLead: "These questions appear only when a combination points at more than one class. Each one names the conflict that triggered it.",
+      followBtn: "Continue to the claims", followBack: "Back to answers",
+      namePh: "e.g. CardioSight Home ECG",
+      descPh: "A wrist-worn patch that records a single-lead ECG for 14 days and flags possible atrial fibrillation for a cardiologist to confirm." },
+    zh: { tagline: "中国器械监管的第一遍判断，你逐条签字后才算数",
+      intakeTitle: "按申报口径描述产品",
+      intakeLead: "简短回答即可。措辞比技术更重要，因为审评首先看预期用途。",
+      productNameLabel: "产品名称", descLabel: "用大白话说，它是做什么的？",
+      descHint: "按你会向临床医生介绍的方式写。说明它测量或改变什么，谁使用。",
+      runBtn: "生成路径简报", runNote: "九个问题，答案冲突时最多追加三个追问。数据不离开浏览器。中文只用于填写，导出的简报仍是英文。",
+      followTitle: "你的回答指向了两个方向", followLead: "只有答案组合指向不止一个档位时才会出现。每个问题都说明触发它的冲突。",
+      followBtn: "继续核对结论", followBack: "返回修改答案",
+      namePh: "例如 CardioSight 家用心电贴",
+      descPh: "一块腕戴贴片，连续记录14天单导联心电，提示可能的房颤，由心内科医生确认。" }
+  };
+
   function renderQuestions() {
     const host = $("#questions");
     host.innerHTML = "";
     D.questions.forEach((q) => {
+      const z = state.lang === "zh" ? Q_ZH[q.id] : null;
       const field = el("div", "field");
-      field.appendChild(el("div", "q", q.label));
-      if (q.hint) field.appendChild(el("div", "hint", q.hint));
+      field.appendChild(el("div", "q", z ? z.label : q.label));
+      if (q.hint) field.appendChild(el("div", "hint", z ? z.hint : q.hint));
       const opts = el("div", "options");
-      q.options.forEach((o) => {
-        const b = el("div", "option", o.t);
+      q.options.forEach((o, i) => {
+        const b = el("div", "option", z ? z.options[i] : o.t);
+        if (state.answers[q.id] === o.v) b.classList.add("sel");
         b.dataset.q = q.id;
         b.dataset.v = o.v;
         b.onclick = () => {
@@ -104,14 +165,16 @@
     const host = $("#followups");
     host.innerHTML = "";
     state.followDefs.forEach((f) => {
+      const z = state.lang === "zh" ? F_ZH[f.id] : null;
       const field = el("div", "field");
-      field.appendChild(el("div", "q", f.q));
-      const why = el("div", "", "Why this is asked: " + f.why);
+      field.appendChild(el("div", "q", z ? z.q : f.q));
+      const why = el("div", "", (state.lang === "zh" ? "为什么问这个：" : "Why this is asked: ") + (z ? z.why : f.why));
       why.style.cssText = "color:#8a5a2b;font-size:12.5px;line-height:1.5;margin:4px 0 8px;";
       field.appendChild(why);
       const opts = el("div", "options");
-      f.options.forEach((o) => {
-        const b = el("div", "option", o.t);
+      f.options.forEach((o, i) => {
+        const b = el("div", "option", z ? z.options[i] : o.t);
+        if (state.followups[f.id] === o.v) b.classList.add("sel");
         b.onclick = () => {
           state.followups[f.id] = o.v;
           opts.querySelectorAll(".option").forEach((x) => x.classList.toggle("sel", x === b));
@@ -122,9 +185,21 @@
       field.appendChild(opts);
       host.appendChild(field);
     });
-    $("#followBtn").disabled = true;
+    $("#followBtn").disabled = !state.followDefs.every((d) => state.followups[d.id]);
     progress(2);
     show("s-follow");
+  }
+
+  function applyLang() {
+    const t = UI_TEXT[state.lang];
+    Object.keys(t).forEach((id) => {
+      const n = $("#" + id);
+      if (!n) return;
+      if (id === "namePh") $("#productName").placeholder = t[id];
+      else if (id === "descPh") $("#description").placeholder = t[id];
+      else n.textContent = t[id];
+    });
+    $("#langBtn").textContent = state.lang === "zh" ? "English" : "中文";
   }
 
   const ZH = { ecg: "心电", electrocardiogram: "心电", patch: "贴片", wearable: "穿戴", ultrasound: "超声",
@@ -723,6 +798,7 @@
 
   function init() {
     renderQuestions();
+    applyLang();
     progress(1);
 
     $("input#productName").addEventListener("input", updateGate);
@@ -761,6 +837,12 @@
     $("#downloadMd").onclick = () => download("regpath-brief.md", $("#briefText").textContent);
     $("#downloadJson").onclick = () => download("regpath-audit.json", auditJson(), "application/json");
     $("#startBtn").onclick = () => { show("s-intake"); progress(1); };
+    $("#langBtn").onclick = () => {
+      state.lang = state.lang === "zh" ? "en" : "zh";
+      applyLang();
+      renderQuestions();
+      if ($("#s-follow").classList.contains("active")) renderFollowups();
+    };
 
     const sampleRun = $("#sampleRun");
     if (sampleRun) sampleRun.onclick = fillSample;

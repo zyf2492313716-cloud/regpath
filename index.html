@@ -17,9 +17,12 @@
   <header class="topbar">
     <div>
       <div class="brand">Reg<span>Path</span></div>
-      <div class="tagline">A first pass on China device regulation, reviewed by you before it counts</div>
+      <div class="tagline" id="tagline">A first pass on China device regulation, reviewed by you before it counts</div>
     </div>
-    <button class="btn btn-ghost btn-small" id="modelBtn">Optional: your own model</button>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <button class="btn btn-ghost btn-small" id="langBtn">中文</button>
+      <button class="btn btn-ghost btn-small" id="modelBtn">Optional: your own model</button>
+    </div>
   </header>
 
   <section id="s-landing" class="section active">
@@ -31,7 +34,7 @@
         <button class="btn btn-primary" id="startBtn">Start a pathway brief</button>
         <button class="btn btn-ghost" id="sampleJump">See a real sample brief</button>
       </div>
-      <p class="fineprint">Free, no account, no API key. Nothing you type is sent anywhere unless you connect your own model.</p>
+      <p class="fineprint">Free, no account, no API key. Nothing you type is sent anywhere unless you connect your own model. A Chinese input toggle is built in; the exported brief stays in English because that is what a consultant and the filing use.</p>
     </div>
 
     <div class="what">
@@ -163,17 +166,17 @@ Sources considered:
 
   <section id="s-intake" class="section">
     <div class="progress" id="progress"></div>
-    <h2 style="font-size:24px;margin:0 0 6px;">Describe the product as it would be filed</h2>
-    <p style="color:#46586d;font-size:14.5px;margin:0 0 26px;">Short answers are enough. The wording matters more than the technology, because intended use is what the reviewer reads first.</p>
+    <h2 id="intakeTitle" style="font-size:24px;margin:0 0 6px;">Describe the product as it would be filed</h2>
+    <p id="intakeLead" style="color:#46586d;font-size:14.5px;margin:0 0 26px;">Short answers are enough. The wording matters more than the technology, because intended use is what the reviewer reads first.</p>
 
     <div class="field" style="margin-bottom:18px;">
-      <div class="q">Product name</div>
+      <div class="q" id="productNameLabel">Product name</div>
       <input type="text" id="productName" placeholder="e.g. CardioSight Home ECG">
     </div>
 
     <div class="field" style="margin-bottom:18px;">
-      <div class="q">What does it do, in plain words?</div>
-      <div class="hint">Write it the way you would say it to a clinician. Mention what it measures or changes, and who uses it.</div>
+      <div class="q" id="descLabel">What does it do, in plain words?</div>
+      <div class="hint" id="descHint">Write it the way you would say it to a clinician. Mention what it measures or changes, and who uses it.</div>
       <textarea id="description" rows="5" placeholder="A wrist-worn patch that records a single-lead ECG for 14 days and flags possible atrial fibrillation for a cardiologist to confirm."></textarea>
     </div>
 
@@ -181,15 +184,15 @@ Sources considered:
 
     <div class="actions">
       <button class="btn btn-primary" id="runBtn" disabled>Build the brief</button>
-      <span style="color:#7a8797;font-size:13px;">Nine questions, plus up to three follow-ups when answers point to conflicting classes. Nothing leaves the browser.</span>
+      <span id="runNote" style="color:#7a8797;font-size:13px;">Nine questions, plus up to three follow-ups when answers point to conflicting classes. Nothing leaves the browser.</span>
     </div>
   </section>
 
 
   <section id="s-follow" class="section">
     <div class="progress" id="progressFollow"></div>
-    <h2 style="font-size:24px;margin:0 0 6px;">Your answers pulled in two directions</h2>
-    <p style="color:#46586d;font-size:14.5px;margin:0 0 26px;">These questions appear only when a combination points at more than one class. Each one names the conflict that triggered it.</p>
+    <h2 id="followTitle" style="font-size:24px;margin:0 0 6px;">Your answers pulled in two directions</h2>
+    <p id="followLead" style="color:#46586d;font-size:14.5px;margin:0 0 26px;">These questions appear only when a combination points at more than one class. Each one names the conflict that triggered it.</p>
     <div id="followups"></div>
     <div class="actions">
       <button class="btn btn-primary" id="followBtn" disabled>Continue to the claims</button>
