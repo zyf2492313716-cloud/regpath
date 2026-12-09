@@ -9,7 +9,10 @@
     claims: [],
     decisions: {},
     edits: {},
-    model: { provider: "off", key: "", model: "meta-llama/llama-3.3-70b-instruct:free", calls: 0, narrative: "", error: "" }
+    model: { provider: "off", key: "", model: "meta-llama/llama-3.3-70b-instruct:free", calls: 0, narrative: "", error: "" },
+    followups: {},
+    followDefs: [],
+    runToken: 0
   };
 
   const $ = (sel, root) => (root || document).querySelector(sel);
@@ -62,6 +65,79 @@
     $("#runBtn").disabled = !(answered && named && described);
   }
 
+  function detectFollowups() {
+    const a = state.answers;
+    const out = [];
+    if (a.contact === "implant" && a.energy === "passive") {
+      out.push({ id: "implant_long", q: "Will it stay in the body for more than 30 days?",
+        why: "Implanted contact with no power source. Duration decides whether the long-term implant guard applies.",
+        options: [{ v: "yes", t: "Yes, 30 days or more" }, { v: "no", t: "No, removed earlier" }] });
+    }
+    if (a.purpose === "treat" && a.contact === "none") {
+      out.push({ id: "remote_action", q: "Does it act on the body without touching it?",
+        why: "Treatment with no patient contact is unusual. If the effect is delivered remotely, the band moves up.",
+        options: [{ v: "yes", t: "Yes, energy, field or software-driven dose" }, { v: "no", t: "No, it only informs" }] });
+    }
+    if (a.sterile === "sterile" && a.contact === "none") {
+      out.push({ id: "sterile_wound", q: "Is it sterile because it touches broken skin or mucosa?",
+        why: "Sterile supply with no stated contact suggests a contact the answers did not capture.",
+        options: [{ v: "yes", t: "Yes, wound or mucosa" }, { v: "no", t: "No, another reason" }] });
+    }
+    if (a.purpose === "wellness" && a.claims === "disease") {
+      out.push({ id: "actual_claim", q: "Which claim will actually go on the label?",
+        why: "Wellness purpose with a disease claim is the most common reason a product lands in the wrong band.",
+        options: [{ v: "disease", t: "A disease claim" }, { v: "wellness", t: "Wellness only" }] });
+    }
+    if (a.contact === "implant" && a.energy === "active") {
+      out.push({ id: "active_implant", q: "Is the power source inside the body?",
+        why: "Powered contact plus implantation. An active implant is treated as the highest tier.",
+        options: [{ v: "yes", t: "Yes, the power source is implanted" }, { v: "no", t: "No, powered from outside" }] });
+    }
+    return out.slice(0, 3);
+  }
+
+  function renderFollowups() {
+    state.followDefs = detectFollowups();
+    const host = $("#followups");
+    host.innerHTML = "";
+    state.followDefs.forEach((f) => {
+      const field = el("div", "field");
+      field.appendChild(el("div", "q", f.q));
+      const why = el("div", "", "Why this is asked: " + f.why);
+      why.style.cssText = "color:#8a5a2b;font-size:12.5px;line-height:1.5;margin:4px 0 8px;";
+      field.appendChild(why);
+      const opts = el("div", "options");
+      f.options.forEach((o) => {
+        const b = el("div", "option", o.t);
+        b.onclick = () => {
+          state.followups[f.id] = o.v;
+          opts.querySelectorAll(".option").forEach((x) => x.classList.toggle("sel", x === b));
+          $("#followBtn").disabled = !state.followDefs.every((d) => state.followups[d.id]);
+        };
+        opts.appendChild(b);
+      });
+      field.appendChild(opts);
+      host.appendChild(field);
+    });
+    $("#followBtn").disabled = true;
+    progress(2);
+    show("s-follow");
+  }
+
+  function goReview() {
+    const token = ++state.runToken;
+    show("s-working");
+    progress(2);
+    setTimeout(() => {
+      if (token !== state.runToken) return;
+      state.analysis = analyse();
+      state.claims = buildClaims(state.analysis);
+      renderReview();
+      show("s-review");
+      progress(3);
+    }, 1100);
+  }
+
   function weightOf(qid, v) {
     const q = D.questions.find((x) => x.id === qid);
     const o = q.options.find((x) => x.v === v);
@@ -69,9 +145,21 @@
   }
 
   function analyse() {
-    const a = state.answers;
+    const a = Object.assign({}, state.answers);
+    const f = state.followups || {};
+    const followReasons = [];
+    if (f.actual_claim === "disease") a.claims = "disease";
+    if (f.actual_claim === "wellness") a.claims = "wellness";
     let score = 0;
     D.questions.forEach((q) => { score += weightOf(q.id, a[q.id]); });
+    if (f.remote_action === "yes") {
+      score += 2;
+      followReasons.push("A follow-up moved the read: treatment delivered without contact still acts on the body, so the band rises.");
+    }
+    if (f.sterile_wound === "yes") {
+      score += 1;
+      followReasons.push("A follow-up moved the read: sterile supply for a wound or mucosa contact adds a surface-contact burden the answers missed.");
+    }
 
     const reasons = [];
     const flags = [];
@@ -107,7 +195,7 @@
     let band;
     if (a.purpose === "wellness" && a.claims === "wellness" && a.contact === "none" && !String(a.form).startsWith("ivd")) {
       band = "NONE";
-    } else if (a.ivd_use === "blood" || a.contact === "implant" || score >= 11) {
+    } else if (a.ivd_use === "blood" || a.contact === "implant" || f.implant_long === "yes" || f.active_implant === "yes" || score >= 11) {
       band = "III";
     } else if (score >= 4) {
       band = "II";
@@ -117,6 +205,10 @@
       band = "NONE";
     }
 
+    if (followReasons.length) reasons.push.apply(reasons, followReasons);
+    if (state.followDefs.length && Object.keys(f).length) {
+      reasons.push("The tool asked " + state.followDefs.length + " follow-up question" + (state.followDefs.length > 1 ? "s" : "") + " where the answers disagreed; every answer is in the audit trail.");
+    }
     const b = D.bands[band];
     return {
       band,
@@ -313,6 +405,14 @@
     lines.push("## Questions to settle before filing");
     decisionText(state.claims.find((c) => c.id === "questions")).split("\n").forEach((x) => lines.push("- " + x.replace(/^\d+\.\s*/, "")));
     lines.push("");
+    if (state.followDefs.length && Object.keys(state.followups).length) {
+      lines.push("## Follow-up answers");
+      state.followDefs.forEach((f) => {
+        const o = f.options.find((x) => x.v === state.followups[f.id]);
+        lines.push("- " + f.q + " " + (o ? o.t : "unanswered"));
+      });
+      lines.push("");
+    }
     lines.push("## Human review log");
     state.claims.forEach((c) => {
       const d = state.decisions[c.id];
@@ -347,6 +447,7 @@
       band: state.analysis.band,
       score: state.analysis.score,
       claims: state.claims.map((c) => ({ id: c.id, kind: c.kind, confidence: c.confidence, decision: state.decisions[c.id], text: state.edits[c.id] || c.body })),
+      followups: state.followDefs.map((f) => ({ question: f.q, why: f.why, answer: state.followups[f.id] || null })),
       model: { provider: state.model.provider, model: state.model.model, calls: state.model.calls, error: state.model.error },
       generatedAt: new Date().toISOString(),
       disclaimer: D.disclaimer
@@ -418,21 +519,25 @@
       state.productName = $("input#productName").value.trim();
       state.description = $("textarea#description").value.trim();
       state.startedAt = new Date();
-      show("s-working");
-      progress(2);
-      setTimeout(() => {
-        state.analysis = analyse();
-        state.claims = buildClaims(state.analysis);
-        renderReview();
-        show("s-review");
-        progress(3);
-      }, 1100);
+      state.followups = {};
+      state.runToken++;
+      $("#followups").innerHTML = "";
+      if (detectFollowups().length) {
+        renderFollowups();
+      } else {
+        state.followDefs = [];
+        goReview();
+      }
     };
+
+    $("#followBtn").onclick = goReview;
+    $("#followBack").onclick = () => { show("s-intake"); progress(1); };
 
     $("#exportBtn").onclick = goBrief;
     $("#backBtn").onclick = () => { show("s-intake"); progress(1); };
     $("#restartBtn").onclick = () => {
       state.answers = {}; state.decisions = {}; state.edits = {}; state.claims = [];
+      state.followups = {}; state.followDefs = [];
       renderQuestions();
       $("input#productName").value = "";
       $("textarea#description").value = "";
