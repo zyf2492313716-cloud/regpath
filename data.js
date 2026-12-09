@@ -1,6 +1,6 @@
 window.REGPATH_DATA = {
 
-  disclaimer: "This brief is a structured first pass, not legal or regulatory advice. Classification and dossier requirements must be confirmed against the current NMPA Medical Device Classification Catalogue and the acceptance requirements of the competent authority. Every claim below is meant to be reviewed by a human before it is used.",
+  disclaimer: "This brief is a structured first pass, not legal or regulatory advice. Classification and dossier requirements must be confirmed against the current NMPA Medical Device Classification Catalogue and the acceptance requirements of the competent authority. Every claim is meant to be checked by a qualified regulatory professional before it is used.",
 
   questions: [
     {
@@ -161,8 +161,8 @@ window.REGPATH_DATA = {
 
   timelines: {
     I: "Typically one to three months from a complete filing, assuming no deficiency notice.",
-    II: "Typically nine to eighteen months end to end, including testing, clinical evaluation and quality system inspection.",
-    III: "Typically eighteen to thirty-six months, driven by clinical evidence and the review queue.",
+    II: "Typically twelve to twenty-four months end to end, including type testing, clinical evaluation and quality system inspection. Deficiency notices add time.",
+    III: "Typically twenty-four to thirty-six months, driven by clinical evidence and the review queue.",
     NONE: "No regulatory timeline. Budget instead for a claims review before any public launch."
   },
 
@@ -174,7 +174,7 @@ window.REGPATH_DATA = {
     ],
     II: [
       "Misjudging the clinical exemption catalogue and skipping a documented rationale",
-      "Underestimating the software research materials when the product contains an algorithm",
+      "Underestimating software research, cybersecurity and algorithm validation when the product contains an algorithm",
       "Test samples that differ from the production version",
       "Labels and claims that go beyond the registered intended use"
     ],
@@ -191,10 +191,10 @@ window.REGPATH_DATA = {
   },
 
   openQuestions: [
-    "Write the intended use in one sentence, exactly as it will appear on the label.",
+    "Write the intended use in one sentence, aligned with the IFU, the label and the testing scope.",
     "State the contact duration and whether the device breaches the body surface.",
     "Confirm whether any algorithm output drives a clinical decision, and how.",
-    "Identify one already-approved predicate device you could compare against.",
+    "Identify one already-approved predicate device you could compare against, or confirm that a clinical trial is required.",
     "Confirm the sterilization method and shelf life, if the product is sterile.",
     "Decide whether you will seek a classification definition ruling before filing."
   ],

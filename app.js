@@ -493,8 +493,10 @@
     }
     lines.push("");
     if (state.catalog.length) {
-      lines.push("## Catalog precedents");
+      lines.push("## Closest catalogue entries");
       state.catalog.forEach((c) => lines.push("- " + c.c + " " + c.n + " (Class " + c.t + ")"));
+      lines.push("");
+      lines.push("Nearest rows by name. Accessories such as electrodes and leads can rank above the device itself, so read the code before the class.");
       lines.push("");
     }
     lines.push("## Dossier checklist");
@@ -518,7 +520,7 @@
       });
       lines.push("");
     }
-    lines.push("## Human review log");
+    lines.push("## Review log (founder checkpoints)");
     state.claims.forEach((c) => {
       const d = state.decisions[c.id];
       lines.push("- " + c.kind + ": " + labelOf(d) + " (" + fmtDate(new Date()) + ")");
