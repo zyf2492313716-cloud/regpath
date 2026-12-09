@@ -81,6 +81,7 @@ test/holdout.mjs      twenty-five-product set frozen before the rules were touch
 tools/                scrape and rebuild scripts for the catalogue files
 assets/architecture.svg
 assets/screen-zh.png     Chinese intake toggle, same run
+assets/cover-3x2.jpg     Devpost thumbnail, 3:2 crop of the cover
 docs/                 AI disclosure, time-saved report, human judgment, responsible AI,
                       reviewer panel record, Devpost project copy, demo script
 ```
