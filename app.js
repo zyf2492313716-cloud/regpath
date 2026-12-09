@@ -257,6 +257,9 @@
     if (a.users === "lay" || a.users === "both") flags.push("Lay-user operation: usability testing and lay-readable labelling should be planned early.");
     if (a.sterile === "sterile") flags.push("Sterile supply: sterilization method validation and shelf-life evidence belong in the research materials.");
     if (a.claims === "unsure") flags.push("Claims are unsettled. Fix the intended-use sentence before filing, because it determines the band.");
+    if ((a.form === "software" || a.form === "combined") && a.claims === "disease") {
+      flags.push("Software with a disease claim: if the algorithm interprets the signal rather than displaying it, the software component can face Class III evidence expectations. The class above follows the device as described; confirm the algorithm's role before you rely on it.");
+    }
     if (a.applicant === "overseas") flags.push("Overseas applicant: the filing goes to NMPA through a nominated domestic agent, and the dossier is translated.");
 
     let band;
