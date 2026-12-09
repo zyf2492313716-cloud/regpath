@@ -4,7 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RegPath - NMPA pathway brief for medtech founders</title>
-<meta name="description" content="A free, human-reviewed first pass on how a medtech product is likely regulated in China.">
+<meta name="description" content="Answer nine questions about intended use and get a China NMPA pathway brief: likely class, authority, dossier checklist, timeline and the questions a reviewer will ask next. Free, runs in the browser.">
+<meta property="og:title" content="RegPath - a China NMPA pathway brief in three minutes">
+<meta property="og:description" content="Likely device class, the authority that accepts the filing, a dossier checklist and the questions to settle before you file. Every claim is reviewed by you before the brief exports.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zyf2492313716-cloud.github.io/regpath/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -19,13 +24,106 @@
 
   <section id="s-landing" class="section active">
     <div class="hero">
-      <h1>Know the regulatory path before you build the next version.</h1>
-      <p>Medtech founders lose weeks figuring out whether a product is a device, which class it lands in, who accepts the filing, and what the dossier has to contain. RegPath turns that into a structured brief in minutes. Every claim arrives with its reasoning and has to be accepted, edited or rejected by you before the brief can leave the tool.</p>
-      <button class="btn btn-primary" id="startBtn">Start a pathway brief</button>
-      <p class="fineprint">Runs entirely in your browser. No paid model, no API key, no upload of your product description anywhere.</p>
+      <div class="eyebrow">For medtech founders taking a product into China</div>
+      <h1>Know what NMPA will ask for, before you build the next version.</h1>
+      <p>Answer nine questions about intended use. In about three minutes you get the class you are likely to land in, the authority that accepts the filing, a dossier checklist, an indicative timeline, and the questions a reviewer will ask next. Every claim arrives with its reasoning and has to be accepted, edited or rejected before the brief can leave the tool.</p>
+      <div class="cta-row">
+        <button class="btn btn-primary" id="startBtn">Start a pathway brief</button>
+        <button class="btn btn-ghost" id="sampleJump">See a real sample brief</button>
+      </div>
+      <p class="fineprint">Free, no account, no API key. The product description never leaves your browser.</p>
     </div>
 
-    <div class="note">How it works: nine questions about intended use, form, patient contact, energy, users, claims, sterility and IVD use feed a deterministic rule engine. If two answers point at different classes, it asks up to three follow-up questions and prints the conflict that triggered each one. The engine then produces seven claims. You review each one at a checkpoint, and only then does the brief export. If a claim looks wrong, edit it or reject it; rejected claims stay visible as open items instead of quietly disappearing.</div>
+    <div class="what">
+      <div class="what-item">
+        <strong>Class and pathway</strong>
+        <p>Class I filing, Class II or Class III registration, or outside device scope, with the authority that accepts it and the reasoning behind the call.</p>
+      </div>
+      <div class="what-item">
+        <strong>Dossier checklist</strong>
+        <p>The documents the filing needs, ordered by the items founders most often discover too late.</p>
+      </div>
+      <div class="what-item">
+        <strong>Timeline and risks</strong>
+        <p>An indicative timeline, plus the pitfalls that quietly move a product one class up.</p>
+      </div>
+      <div class="what-item">
+        <strong>Human checkpoint</strong>
+        <p>Seven claims, each accepted, edited or rejected by you. Rejected claims stay on the page as open items instead of disappearing.</p>
+      </div>
+    </div>
+
+    <details class="sample-block" id="sampleBlock">
+      <summary>Sample output: a wrist-worn ECG patch, unedited</summary>
+      <p class="sample-intro">This is what the tool produced for a fictional consumer ECG patch, with every claim accepted. Same rule engine, same wording you would get. Read it before you type anything into the form.</p>
+      <pre class="sample" id="sampleText"># RegPath brief - CardioSight Home ECG
+
+_Prepared 9 Dec 2026 with a deterministic rule engine and a human review checkpoint._
+
+## Product snapshot
+A wrist-worn patch that records a single-lead ECG for up to 14 days and flags possible atrial fibrillation for a cardiologist to confirm. Consumers wear it at home; clinicians read the report.
+
+## Regulatory status
+The intended use, the form of the product and how it contacts the body all point to device regulation. The reasoning below is what a reviewer should check first.
+
+## Classification and pathway
+Most likely tier: **Class II, registration (注册)**
+
+Authority: Provincial Medical Products Administration
+
+Pathway: Registration with the provincial authority, including technical review and a quality management system inspection.
+
+Why: It monitors a condition or vital sign, a mid-weight clinical use. Surface contact beyond 24 hours is treated more severely than transient contact. It is an active device: operation depends on a power source, which is a classification determinant in its own right. Operation by a lay user adds a usability and labelling burden. Public claims include disease prevention, diagnosis or treatment, which keeps the product in device scope.
+
+Boundary flags: Lay-user operation: usability testing and lay-readable labelling should be planned early.
+
+## Catalog precedents
+- 07-03-01 心电测量、分析设备 (Class Ⅱ)
+- 21-03-02 生理信号处理软件 (Class Ⅱ)
+- 07-10-03 体表电极 (Class Ⅱ)
+
+## Dossier checklist
+- Registration application form and applicant qualifications
+- Product technical requirements and test report from a qualified lab
+- Clinical evaluation dossier, equivalence route or exemption rationale
+- Quality management system inspection materials
+- Instructions for use, labels and packaging
+- Research materials: software, biocompatibility, sterilization as applicable
+- Risk analysis and usability documentation
+
+## Indicative timeline
+Typically nine to eighteen months end to end, including testing, clinical evaluation and quality system inspection.
+
+## Risks to plan around
+- Misjudging the clinical exemption catalogue and skipping a documented rationale
+- Underestimating the software research materials when the product contains an algorithm
+- Test samples that differ from the production version
+- Labels and claims that go beyond the registered intended use
+
+## Questions to settle before filing
+- Write the intended use in one sentence, exactly as it will appear on the label.
+- State the contact duration and whether the device breaches the body surface.
+- Confirm whether any algorithm output drives a clinical decision, and how.
+- Identify one already-approved predicate device you could compare against.
+- Confirm the sterilization method and shelf life, if the product is sterile.
+- Decide whether you will seek a classification definition ruling before filing.
+
+## Human review log
+Seven claims, all accepted by the reviewer. The export stayed locked until the last one was resolved.
+
+## Runtime and cost
+- Model calls: 0
+- Estimated cost: ¥0
+- Rule engine: deterministic, runs in the browser
+
+## Disclaimer
+This brief is a structured first pass, not legal or regulatory advice. Classification and dossier requirements must be confirmed against the current NMPA Medical Device Classification Catalogue and the acceptance requirements of the competent authority.</pre>
+      <div class="actions">
+        <button class="btn btn-primary" id="sampleRun">Run this product myself</button>
+      </div>
+    </details>
+
+    <div class="note">How it works: nine questions about intended use, form, patient contact, energy, users, claims, sterility and IVD use feed a deterministic rule engine. If two answers point at different classes, it asks up to three follow-up questions and prints the conflict that triggered each one. The engine then produces seven claims. You review each one at a checkpoint, and only then does the brief export.</div>
   </section>
 
   <section id="s-intake" class="section">
@@ -106,8 +204,19 @@
     </div>
   </section>
 
+  <section class="feedback" id="feedback">
+    <h2>Tell me where this is wrong</h2>
+    <p>I am looking for the first ten founders who will say where the brief is wrong, vague, or missing a document they were actually asked for. One line is enough, and every note gets a reply.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="mailto:26211020087@m.fudan.edu.cn?subject=RegPath%20feedback" id="fbMail">Send a one-line note</a>
+      <button class="btn btn-ghost" id="fbCopy">Copy the address</button>
+      <a class="btn btn-ghost" href="https://github.com/zyf2492313716-cloud/regpath/issues">Open an issue</a>
+    </div>
+    <p class="fineprint">If a note exposes a rule error, the fix ships with your name in the changelog, unless you would rather it did not.</p>
+  </section>
+
   <footer class="footer">
-    RegPath produces a structured first pass, not legal advice. Classification depends on the current NMPA catalogue and on wording you have not finalised yet. Built for the AI Agents for Founders Challenge, HETIC 2026.
+    RegPath is a working prototype by Yufeng Zhou. It produces a structured first pass, not legal or regulatory advice. Classification depends on the current NMPA catalogue and on wording you have not finalised yet. Last updated 9 December 2026.
   </footer>
 </div>
 
@@ -138,6 +247,7 @@
 </div>
 
 <script src="catalog.js"></script>
+<script src="ivd.js"></script>
 <script src="retrieval.js"></script>
 <script src="data.js"></script>
 <script src="app.js"></script>

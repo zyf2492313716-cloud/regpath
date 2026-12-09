@@ -134,18 +134,20 @@
     sensor: "传感器", electrode: "电极", infusion: "输液", syringe: "注射器", needle: "针",
     oxygen: "氧气", mask: "面罩", ventilator: "呼吸机", dental: "口腔", bone: "骨", lens: "晶体",
     contact_lens: "接触镜", hearing: "助听", pregnancy: "妊娠", fetus: "胎儿", dialysis: "透析",
-    pacemaker: "起搏器", defibrillator: "除颤器", insulin: "胰岛素", radiotherapy: "放射治疗" };
+    pacemaker: "起搏器", defibrillator: "除颤器", insulin: "胰岛素", radiotherapy: "放射治疗",
+    hiv: "人类免疫缺陷病毒 艾滋", hepatitis: "乙型肝炎 肝炎", syphilis: "梅毒螺旋体 梅毒", virus: "病毒", bacteria: "细菌",
+    infection: "感染", infectious: "传染", tumor: "肿瘤", marker: "标志物", transfusion: "输血" };
 
   function catalogQuery() {
     const a = state.answers;
     const m = {
       purpose: { diagnose: "诊断", treat: "治疗", monitor: "监护", prevent: "预防", wellness: "保健", research: "研究" },
-      form: { software: "软件", hardware: "", combined: "", ivd_reagent: "体外诊断 血型 分析仪器", ivd_instrument: "分析仪器 体外诊断" },
+      form: { software: "软件", hardware: "", combined: "", ivd_reagent: "体外诊断 血型 病原体 试剂", ivd_instrument: "分析仪器 体外诊断" },
       contact: { none: "", surface_short: "体表", surface_long: "体表", invasive: "有创", implant: "植入" },
       energy: { active: "有源", passive: "无源", none: "" },
       users: { clinician: "临床", lay: "家用", both: "家用 临床" },
       sterile: { sterile: "无菌", non_sterile: "" },
-      ivd_use: { blood: "血液 筛查", other: "体外诊断", na: "", unsure: "" },
+      ivd_use: { blood: "血液 筛查 血型 病原体", other: "体外诊断", na: "", unsure: "" },
       claims: { disease: "疾病 诊断 治疗", wellness: "保健", unsure: "" }
     };
     const words = [];
@@ -164,7 +166,7 @@
     const items = state.catalog || [];
     if (!items.length) { panel.innerHTML = ""; return; }
     const map = { III: "Ⅲ", II: "Ⅱ", I: "Ⅰ" };
-    let html = '<div class="catalog"><div class="cap">Reference check · NMPA classification catalogue, ' +
+    let html = '<div class="catalog"><div class="cap">Reference check · NMPA device and IVD catalogues, ' +
       (window.RegPathCatalog ? window.RegPathCatalog.size : items.length) + " entries bundled and searched offline</div>";
     items.forEach((it) => {
       html += '<div class="row"><span class="code">' + it.c + '</span><span class="nm">' + it.n +

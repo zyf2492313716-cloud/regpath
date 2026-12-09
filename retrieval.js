@@ -1,5 +1,5 @@
 (function () {
-  const CAT = window.REGPATH_CATALOG || [];
+  const CAT = (window.REGPATH_CATALOG || []).concat(window.REGPATH_IVD || []);
   const k1 = 1.2, b = 0.75;
   let idx = null;
 
@@ -55,6 +55,7 @@
         let hit = 0;
         core.forEach((t) => { if (d.tf[t]) hit++; });
         s *= 1 + 1.6 * (hit / core.length);
+        if (core.length >= 4 && hit < 2) s *= 0.35;
       }
       return { s, r: d.r };
     }).filter((x) => x.s > 0).sort((a, b2) => b2.s - a.s);
