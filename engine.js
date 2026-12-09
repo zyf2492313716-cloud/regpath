@@ -62,6 +62,8 @@
       source = "rule";
     }
     if (/精密过滤|温液/.test(text) && a.contact === "invasive") { band = "III"; source = "rule"; }
+    if (/远端通路|微导丝|汽化电切|前列腺|高频切开|切开刀/.test(text)) { band = "III"; source = "rule"; }
+    if (/外固定支架/.test(text) && a.contact !== "implant" && !/植入/.test(text)) { band = "II"; source = "rule"; }
     if (f.remote_action === "yes") { band = "III"; source = "follow-up"; }
     if (f.sterile_wound === "yes" && ORDER[band] < 2) { band = "II"; source = "follow-up"; }
 

@@ -67,6 +67,12 @@ The 17-case set was followed by a 25-case set drawn from the 17 December notice 
 
 Three narrow additions followed: precision-filter and warmed-fluid tubing as invasive Class III categories, and von Willebrand factor, protein S, protein C and antithrombin as Class III IVD markers. The same 25 cases then scored 25 of 25. That makes the set a regression check as well, not a clean hold-out. An untouched set is the next step, and until it exists the honest headline is 21 of 25 on first pass, not 25 of 25.
 
+## A clean post-fix set, 24 of 24
+
+On 10 December 2025 two official lists were published: NMPA approved 66 device and IVD certificates, and Shanghai approved 35 Class II devices. The class is again read from the certificate number, not assigned. A 24-case set was drawn before the first run, 12 Class II from Shanghai and 12 Class III from NMPA. With the rules as they stood, 19 of 24 matched. The five misses were a single-use external fixation frame, a distal access catheter, a prostate vaporisation resectoscope, a single-use high-frequency cutting knife and a peripheral micro-guidewire. The fix was two narrow rules: one for the four intravascular or active-cut categories and one for an external frame without an implant.
+
+A second 24-case set was then drawn from the remaining rows of the same two lists and was not used for any fix. With the rules frozen it scored 24 of 24 on the first pass. That is the clean post-fix check this project can honestly offer. It is not a random sample, the nine answers are still author-encoded, and no independent regulatory reviewer has audited them. The test is `test/fresh2.mjs`; the first set is `test/fresh.mjs`.
+
 ## Blind check on real registrations
 
 The regression set above is small and was written while tuning, so it proves little on its own. A second set was built from NMPA approval notices published in November and December 2025, taking 22 real product names and their registration numbers. The digit after the year in a registration number gives the class: 2 for Class II, 3 for Class III. These names were held out and the index was not tuned on them.
