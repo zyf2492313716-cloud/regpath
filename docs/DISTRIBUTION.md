@@ -52,7 +52,11 @@ Where I expect it to be wrong, and where I would value a correction from someone
 3. Software and cybersecurity research materials for Class II and III.
 4. Whether the class bands map cleanly onto how provincial centres actually review.
 
-No signup, nothing uploaded, no email capture. Link is in the first comment. If the mods read this as self-promotion, tell me and I will take it down; I am after criticism, not traffic.
+No signup, nothing uploaded, no email capture.
+
+https://zyf2492313716-cloud.github.io/regpath/
+
+If the mods read this as self-promotion, tell me and I will take it down; I am after criticism, not traffic.
 
 ---
 
@@ -62,12 +66,10 @@ No signup, nothing uploaded, no email capture. Link is in the first comment. If 
 
 Most founders I meet can describe their device in one sentence and cannot answer the next three: which NMPA class it lands in, who accepts the filing, and what the dossier has to contain.
 
-I built RegPath to answer those three before the next version gets built. Eight questions about intended use, and it returns a likely class, the authority, a dossier checklist, an indicative timeline, and the questions a reviewer will ask next. It also searches both NMPA catalogues offline and shows the closest precedents, including the cases where they disagree with the class it chose.
+I built RegPath to answer those three before the next version gets built. Eight questions about intended use, and it returns a likely class, the authority, a dossier checklist, an indicative timeline, and the questions to settle before filing. It also searches both NMPA catalogues offline and shows the closest precedents, including the cases where they disagree with the class it chose.
 
 One correction worth mentioning: an ECG patch I ran through it first came out as Class III. Rewriting the power question moved it to Class II. That change is recorded in the tool's own calibration log, because a first pass that hides its revisions is not worth trusting.
 
 No login, no model call by default, nothing uploaded. It is a first pass, not regulatory advice.
 
-I would rather have ten regulatory affairs people tell me where this is wrong than a hundred likes. If you have taken a device through NMPA, the link is in the comments.
-
-https://zyf2492313716-cloud.github.io/regpath/
+I would rather have ten regulatory affairs people tell me where this is wrong than a hundred likes. If you have taken a device through NMPA, it is here: https://zyf2492313716-cloud.github.io/regpath/
