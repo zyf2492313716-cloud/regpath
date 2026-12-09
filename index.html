@@ -144,6 +144,16 @@ Sources considered:
       <div><strong>1</strong><span>recorded correction: an ECG patch moved from Class III to Class II after the power question was rewritten</span></div>
     </div>
     <p class="checks-note">The rule weights and every correction are in the open: <a href="https://github.com/zyf2492313716-cloud/regpath/blob/main/docs/CATALOG.md">docs/CATALOG.md</a>.</p>
+    <div class="limits">
+      <div class="limits-head">Assumptions and limits</div>
+      <ul>
+        <li><strong>Applicant location is modelled.</strong> Domestic Class II and III filings go to the provincial authority. Overseas manufacturers file with NMPA through a nominated domestic agent; agent fees and translation time are not modelled.</li>
+        <li><strong>Weights are judgement, not a published formula.</strong> Eight regression cases pin the mapping. They show the engine is consistent; they do not prove the weights are right.</li>
+        <li><strong>Snapshot dates.</strong> Device catalogue entries were read on 9 Dec 2026; IVD entries follow NMPA Announcement 2024 No. 58, effective 1 Jan 2025. Notices published later are not applied.</li>
+        <li><strong>Software as a device.</strong> Where an algorithm drives a clinical decision, Class III evidence expectations can apply even if the hardware reads as Class II. The engine raises a flag; it does not settle the question.</li>
+        <li><strong>Clinical evaluation.</strong> The brief names the likely route, equivalence or exemption. It does not assess whether your equivalence data supports it.</li>
+      </ul>
+    </div>
   </section>
 
   <section id="s-intake" class="section">

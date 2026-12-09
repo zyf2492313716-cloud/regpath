@@ -348,3 +348,9 @@ textarea:focus, input:focus { outline: 2px solid var(--accent-soft); border-colo
   .checks div{border-right:0;border-bottom:1px solid var(--line)}
   .checks div:last-child{border-bottom:0}
 }
+
+.limits{border:1px solid var(--line);border-radius:10px;padding:16px 18px 8px;margin:10px 0 4px;background:#fbfcfd}
+.limits-head{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:#7a8797;margin-bottom:10px}
+.limits ul{margin:0;padding-left:18px}
+.limits li{font-size:13px;line-height:1.62;color:#46586d;margin:0 0 9px}
+.limits li strong{color:var(--ink)}

@@ -51,4 +51,4 @@ The regression set above is small and was written while tuning, so it proves lit
 
 `node test/blind.mjs` runs the 22 names through the same search and compares the class of the top results with the certificate class. Result on 9 December 2025: the certificate class appears in the top three for 22 of 22 names, and in the top one for 18 of 22. The four top-one misses still carry the right class in the top three and come from loosely worded names such as 血糖试纸 and 总前列腺特异性抗原测定试剂盒, where a neighbouring reagent with a similar active substance outranks the exact row.
 
-This is a name-only check. It does not measure class prediction from a founder's description and eight answers, only whether the catalogue lookup puts the right class in front of the reviewer. The next step, still open, is the same check with full descriptions and a second reviewer.
+This is a name-only check. It does not measure class prediction from a founder's description and nine answers, only whether the catalogue lookup puts the right class in front of the reviewer. The next step, still open, is the same check with full descriptions and a second reviewer.
