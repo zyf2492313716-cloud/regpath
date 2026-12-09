@@ -73,7 +73,7 @@ test/blind.mjs        held-out check against 22 real NMPA approvals
 tools/                scrape and rebuild scripts for the catalogue files
 assets/architecture.svg
 docs/                 AI disclosure, time-saved report, human judgment, responsible AI,
-                      Devpost project copy, demo script
+                      reviewer panel record, Devpost project copy, demo script
 ```
 
 ## What it does not do
