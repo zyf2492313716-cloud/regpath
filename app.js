@@ -257,6 +257,7 @@
     if (a.users === "lay" || a.users === "both") flags.push("Lay-user operation: usability testing and lay-readable labelling should be planned early.");
     if (a.sterile === "sterile") flags.push("Sterile supply: sterilization method validation and shelf-life evidence belong in the research materials.");
     if (a.claims === "unsure") flags.push("Claims are unsettled. Fix the intended-use sentence before filing, because it determines the band.");
+    if (a.applicant === "overseas") flags.push("Overseas applicant: the filing goes to NMPA through a nominated domestic agent, and the dossier is translated.");
 
     let band;
     if (a.purpose === "wellness" && a.claims === "wellness" && a.contact === "none" && !String(a.form).startsWith("ivd")) {
@@ -276,15 +277,21 @@
       reasons.push("The tool asked " + state.followDefs.length + " follow-up question" + (state.followDefs.length > 1 ? "s" : "") + " where the answers disagreed; every answer is in the audit trail.");
     }
     const b = D.bands[band];
+    const dossier = (D.dossiers[band] || []).slice();
+    const openQuestions = D.openQuestions.slice();
+    if (a.applicant === "overseas") {
+      dossier.unshift("Nominated domestic agent authorisation, power of attorney and translated dossier");
+      openQuestions.unshift("Name the domestic agent, and confirm whether the agent or the manufacturer holds the registration certificate.");
+    }
     return {
       band,
       bandInfo: b,
       reasons,
       flags,
-      dossier: D.dossiers[band] || [],
+      dossier,
       timeline: D.timelines[band],
       pitfalls: D.pitfalls[band] || [],
-      openQuestions: D.openQuestions.slice(),
+      openQuestions,
       score
     };
   }
@@ -315,8 +322,12 @@
         id: "path",
         kind: "Pathway",
         confidence: "High",
-        title: b.pathway,
-        body: "Competent authority: " + b.authority + ".",
+        title: a.applicant === "overseas"
+          ? (an.band === "I" ? "Imported Class I record filing with NMPA, through a nominated domestic agent" : "Imported registration with NMPA, through a nominated domestic agent")
+          : b.pathway,
+        body: "Competent authority: " + (a.applicant === "overseas"
+          ? "National Medical Products Administration (NMPA), with a nominated domestic agent"
+          : b.authority) + ".",
         basis: "Pathway follows the class band under the Medical Device Supervision and Administration Regulation and the Registration and Record Filing Measures."
       },
       {
@@ -450,7 +461,15 @@
     lines.push("");
     const pathClaim = state.claims.find((c) => c.id === "path");
     const pathDecision = pathClaim ? state.decisions[pathClaim.id] : null;
-    let authority = b.authority;
+    let authority = state.answers.applicant === "overseas"
+      ? "National Medical Products Administration (NMPA), with a nominated domestic agent"
+      : b.authority;
+    let pathwayText = b.pathway;
+    if (state.answers.applicant === "overseas") {
+      pathwayText = an.band === "I"
+        ? "Imported Class I record filing with NMPA, through a nominated domestic agent."
+        : "Imported registration with NMPA, including technical review and a quality management system inspection, through a nominated domestic agent.";
+    }
     if (pathClaim && pathDecision === "edit" && state.edits[pathClaim.id]) {
       authority = state.edits[pathClaim.id].replace(/^Competent authority:\s*/i, "");
     } else if (pathClaim && pathDecision === "reject") {
@@ -458,7 +477,7 @@
     }
     lines.push("Authority: " + authority);
     lines.push("");
-    lines.push("Pathway: " + b.pathway);
+    lines.push("Pathway: " + pathwayText);
     lines.push("");
     lines.push("Why: " + an.reasons.join(" "));
     if (an.flags.length) {
@@ -591,7 +610,7 @@
   const SAMPLE = {
     name: "CardioSight Home ECG",
     description: "A wrist-worn patch that records a single-lead ECG for up to 14 days and flags possible atrial fibrillation for a cardiologist to confirm. Consumers wear it at home; clinicians read the report.",
-    answers: { purpose: "monitor", form: "combined", contact: "surface_long", energy: "active", users: "lay", sterile: "non_sterile", ivd_use: "na", claims: "disease" }
+    answers: { purpose: "monitor", form: "combined", contact: "surface_long", energy: "active", users: "lay", sterile: "non_sterile", ivd_use: "na", applicant: "domestic", claims: "disease" }
   };
 
   function fillSample() {

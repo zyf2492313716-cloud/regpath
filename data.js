@@ -79,6 +79,15 @@ window.REGPATH_DATA = {
       ]
     },
     {
+      id: "applicant",
+      label: "Where is the manufacturer based?",
+      hint: "Imported devices are registered with NMPA through a nominated domestic agent. Domestic Class II and III devices go to the provincial authority.",
+      options: [
+        { v: "domestic", t: "Inside China", w: 0 },
+        { v: "overseas", t: "Outside China", w: 0 }
+      ]
+    },
+    {
       id: "claims",
       label: "How will you describe it publicly?",
       hint: "Marketing claims can pull a wellness product into device territory on their own.",

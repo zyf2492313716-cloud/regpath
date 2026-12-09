@@ -24,7 +24,7 @@ When two answers point at different classes, the tool stops and asks up to three
 
 A deterministic rule engine weighs the answers and applies two hard guards, one for implants and one for blood-screening IVD. It returns seven claims: whether the product is a device at all, the likely class band, the pathway and the competent authority, the dossier checklist for that band, an indicative timeline, the risks that usually sink a filing in that band, and the questions the founder has to settle first.
 
-The rule engine is not the last word. Every run also searches both NMPA catalogues bundled into the page: 1,170 device codes across all 22 subdirectories, plus 1,852 IVD reagent categories from the 2024 catalogue, 3,022 entries in one offline index. The three closest precedents are printed with their codes and classes, next to the band the engine chose. When none of them sits in that band, the page says so and asks the founder to defend the difference or reject the claim.
+The rule engine is not the last word. Every run also searches both NMPA catalogues bundled into the page: 1,170 device codes across all 22 subdirectories, plus 1,852 IVD reagent categories from the 2024 catalogue, 3,022 entries in one offline index. The three closest precedents are printed with their codes and classes, next to the band the engine chose. When none of them sits in that band, the page says so and asks the founder to defend the difference or reject the claim. On 9 December 2025, 22 real product names from NMPA approval notices were run as a held-out check; the certificate class appeared in the top three results for all 22, and in the top one for 18.
 
 ![The catalogue check](https://raw.githubusercontent.com/zyf2492313716-cloud/regpath/main/assets/screen-catalog.png)
 

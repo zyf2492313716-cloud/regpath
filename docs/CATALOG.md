@@ -44,3 +44,11 @@ Cost: under 0.1 s to build the index once for all 3,017 entries, about 1 ms per 
 ## Refreshing
 
 `tools/scrape_catalogue.py` re-runs the crawl and rewrites `/tmp/catalog.jsonl`; `tools/build_catalog.py` rebuilds `catalog.js` from that file. Both are kept in the repo so the data can be refreshed without hand editing.
+
+## Blind check on real registrations
+
+The regression set above is small and was written while tuning, so it proves little on its own. A second set was built from NMPA approval notices published in November and December 2025, taking 22 real product names and their registration numbers. The digit after the year in a registration number gives the class: 2 for Class II, 3 for Class III. These names were held out and the index was not tuned on them.
+
+`node test/blind.mjs` runs the 22 names through the same search and compares the class of the top results with the certificate class. Result on 9 December 2025: the certificate class appears in the top three for 22 of 22 names, and in the top one for 18 of 22. The four top-one misses still carry the right class in the top three and come from loosely worded names such as 血糖试纸 and 总前列腺特异性抗原测定试剂盒, where a neighbouring reagent with a similar active substance outranks the exact row.
+
+This is a name-only check. It does not measure class prediction from a founder's description and eight answers, only whether the catalogue lookup puts the right class in front of the reviewer. The next step, still open, is the same check with full descriptions and a second reviewer.
