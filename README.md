@@ -75,7 +75,7 @@ engine.js             pure two-read classifier, usable from Node and the browser
 app.js                claim builder, checkpoint, export
 test/catalog.mjs      regression cases for catalogue matching
 test/blind.mjs        name-only check against 22 real NMPA approvals
-test/e2e.mjs          nine-answer check against the same 22 approvals
+test/e2e.mjs          nine-answer check against the same 22 approvals; expected class comes from the certificate number, not an author label
 test/validation.mjs   seventeen-product regression set from the 17 December notice
 test/holdout.mjs      twenty-five-product set frozen before the rules were touched; 21/25 first pass, 25/25 after three category fixes
 tools/                scrape and rebuild scripts for the catalogue files
