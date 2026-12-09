@@ -17,6 +17,7 @@ A founder with a new device idea has to answer four questions before spending mo
 3. Produces seven claims, each with a confidence level and the reasoning behind it: regulatory status, classification tier, pathway and authority, dossier checklist, indicative timeline, recurring risks, and open questions.
 4. Stops at a human checkpoint. Every claim must be accepted, edited or rejected. The export button stays disabled until all seven are resolved.
 5. Exports a markdown brief plus a JSON audit trail containing the answers, every decision, the model calls and the runtime cost.
+6. Prints a seven-step run trace on the review page (intake, rule pass, catalogue search, conflict check, revision, brief, self-check) and a three-item pivot list naming what would move the band.
 
 ## Grounded in the catalogues
 
