@@ -1,81 +1,66 @@
 # Devpost project page copy
 
-Paste these into the Devpost submission form. The demo, repository and video links are live and already entered in the form.
+Live at https://devpost.com/software/regpath. Cover image: assets/cover.png. The description below is what is published on the page.
 
-## Project name
+## Tagline
 
-RegPath
-
-## Elevator pitch
-
-A human-reviewed first pass on China device regulation, for founders who cannot afford to guess.
-
-## Built with
-
-HTML, CSS, JavaScript, a local JSON knowledge base, OpenRouter free tier (optional), GitHub Pages
+Nine questions in, a reviewable NMPA classification brief out. Every claim signed by you.
 
 ## About the project
 
-### Inspiration
+![RegPath cover](https://raw.githubusercontent.com/zyf2492313716-cloud/regpath/main/assets/cover.png)
 
-Every medtech founder in China hits the same wall in the first month: the product exists, the team is proud of it, and nobody can say with confidence whether it is a Class I filing or a Class III registration. The answer is spread across a regulation, a classification catalogue, review guidance and the tacit knowledge of consultants who charge by the hour. Founders either pay for a full consulting engagement before they know whether the idea is viable, or they read for a week and produce notes nobody can audit.
+## The first month
 
-We wanted to compress the first pass without pretending to replace the authority. The output should be something a founder can take to a consultant, not something that pretends to be one.
+A medtech founder in China spends the first month circling one question: is this a Class I filing or a Class III registration? The answer sits in a regulation, a classification catalogue, review guidance, and the heads of consultants who bill by the hour. Founders either pay for a full engagement before they know the idea is viable, or read for a week and end up with notes nobody can audit.
 
-### What it does
+RegPath covers that first pass and stops there. It gives a founder something to bring to a consultant, not a stand-in for one.
 
-RegPath asks nine questions about the product: purpose, form, patient contact, energy delivery, operator, public claims, sterility, IVD use, and a plain-language description. A deterministic rule engine weighs those determinants, applies hard guards for implants and blood-screening IVDs, and produces seven claims:
+## What it does
 
-1. Whether the product is likely regulated as a device at all.
-2. The most likely class band.
-3. The pathway and the competent authority.
-4. The dossier checklist for that band.
-5. An indicative end-to-end timeline.
-6. The risks that usually sink a filing in that band.
-7. The questions the founder must settle before filing.
+Nine questions: intended use, physical form, patient contact, whether the device needs power to work, who operates it, public claims, sterility, IVD use, and a plain description of the product.
 
-Each claim carries a confidence level and the reasoning behind it. Then the tool stops. Every claim has to be accepted, edited or rejected by the founder before the brief can be exported. The export stays disabled until all seven are resolved. Rejected claims are printed in the brief as rejected, so they cannot quietly disappear.
+A deterministic rule engine weighs the answers and applies two hard guards, one for implants and one for blood-screening IVD. It returns seven claims: whether the product is a device at all, the likely class band, the pathway and the competent authority, the dossier checklist for that band, an indicative timeline, the risks that usually sink a filing in that band, and the questions the founder has to settle first.
 
-### How we built it
+Each claim carries its reasoning and a confidence level, then the tool stops. The founder accepts, edits or rejects all seven. Export stays disabled until nothing is left unresolved, and a rejected claim is printed as rejected in the brief, so it cannot quietly disappear.
 
-The rule engine is plain JavaScript with weighted determinants and two hard guards, so it runs in the browser, costs nothing and works offline. The knowledge base is a local JSON file with the band definitions, dossier structures, timing ranges and recurring risks. No server, no database, no paid model.
+![The human checkpoint](https://raw.githubusercontent.com/zyf2492313716-cloud/regpath/main/assets/screen-checkpoint.png)
 
-A free model is optional. If the user wants a short generated narrative, they can point the tool at an OpenRouter free-tier model with their own key. That narrative is a labelled section, capped at 120 words, and it never carries the classification. Every model call is written into the audit trail, and the default configuration makes zero calls, which the interface states on the brief.
+## How it runs
 
-### Challenges we ran into
+Plain JavaScript, no server, no database. The knowledge base is one local JSON file holding band definitions, dossier structures, timing ranges and recurring risks. In our three test cases, a single-lead ECG patch, a sterile dressing and a blood-screening reagent, the brief came out in 1.5 to 2.3 seconds with zero model calls and zero cost. It works offline.
 
-The hard part was not the interface, it was resisting the temptation to sound certain. A classification tool that answers confidently is more dangerous than one that refuses. We ended up rewriting the claims three times to separate what the rule engine can support from what only a reviewer can decide, and to move the uncertain parts into open questions instead of assertions.
+A model is optional and never load-bearing. If a founder wants a short narrative, they can point the tool at an OpenRouter free-tier model with their own key. That section is labelled, capped at 120 words, and cannot touch the classification. Every call lands in the audit trail. The default configuration makes none, and the brief states it.
 
-The second challenge was the human checkpoint. A single "I agree" checkbox would have been easy and useless. Claim-level decisions meant designing states, edits, rejection semantics and an audit trail that survives into the artifact.
+![A reviewed brief](https://raw.githubusercontent.com/zyf2492313716-cloud/regpath/main/assets/screen-brief.png)
 
-### Accomplishments we are proud of
+## Where it broke
 
-- A working artifact that produces a reviewed brief with zero model calls and zero runtime cost.
-- A checkpoint that is enforced in the interface: the export function refuses to run before every claim is resolved.
-- A rejected claim stays visible in the brief instead of disappearing.
+Two things failed before they worked.
+
+The first was tone. An early build answered the way a consultant talks: confident, tidy, and wrong at the edges. We cut the assertions and moved what the answers could not support into open questions. The engine now says "a reviewer should check this first" where that is the honest answer.
+
+The second was the checkpoint. A single "I agree" box is cheap and meaningless, so we built claim-level states, edits, rejection semantics, and an audit trail that survives into the exported file. Then we found the export could still be fired from the console, and moved the check inside the export function itself.
+
+## What works today
+
+- A reviewed brief, produced with no model calls and no runtime cost.
+- Export that refuses to run until all seven claims are resolved, enforced in code rather than in the interface.
+- A rejected claim that stays visible in the brief.
 - An audit trail a judge can read: answers, decisions, model calls, cost.
+- A calibration log that records its own corrections. The ECG patch started as Class III and moved to Class II after we rewrote the power question, and the change is in the notes.
 
-### What we learned
+## With another month
 
-Founders do not need a faster answer as much as they need a checkable one. Speed that produces an unverifiable classification just moves the cost to the consultant meeting. The design that survived was the slower one: fewer claims, more reasoning, and a mandatory decision on each.
+- Calibrate per product family instead of by translation, with disagreement recorded rather than smoothed.
+- Turn the dossier checklist into a gap analysis once a founder uploads test reports and quality-system status.
+- Add a reviewer mode so a consultant can challenge the brief before it becomes a filing plan.
+- Keep the free path free. The day it needs a paid model to be useful, it stops being useful to the founders it was built for.
 
-### What's next
 
-- Widen the calibration beyond software-led, non-implantable and IVD products, with validation per family rather than a translation.
-- Turn the dossier checklist into a gap analysis once a founder uploads their test reports and quality system status.
-- Add a reviewer mode for a regulatory consultant, so the founder's brief can be challenged before it becomes a filing plan.
-- Keep the default path free. The moment it needs a paid model to be useful, it stops being useful to the founders it was built for.
-
-## Links to add
+## Links
 
 - Public demo: https://zyf2492313716-cloud.github.io/regpath/
 - Repository: https://github.com/zyf2492313716-cloud/regpath
 - Demo video: https://youtu.be/KYpX7wZPc3Y
 - Architecture diagram: https://github.com/zyf2492313716-cloud/regpath/blob/main/assets/architecture.svg
-
-## Submission notes
-
-- The project was built during the challenge period, starting from a blank repository.
-- Runtime uses no paid model or credit at any point.
-- The human checkpoint is visible in the demo and enforced in the code.
-- Every tool and model used is declared in the AI Disclosure Statement.
