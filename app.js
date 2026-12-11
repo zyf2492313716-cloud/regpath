@@ -857,13 +857,13 @@
 
     const fbCopy = $("#fbCopy");
     if (fbCopy) fbCopy.onclick = async () => {
-      const addr = "26211020087@m.fudan.edu.cn";
+      const issueUrl = "https://github.com/zyf2492313716-cloud/regpath/issues/new?title=RegPath%20feedback";
       try {
-        await navigator.clipboard.writeText(addr);
+        await navigator.clipboard.writeText(issueUrl);
         fbCopy.textContent = "Copied";
-        setTimeout(() => { fbCopy.textContent = "Copy the address"; }, 1800);
+        setTimeout(() => { fbCopy.textContent = "Copy the issue link"; }, 1800);
       } catch (err) {
-        window.location.href = "mailto:" + addr + "?subject=RegPath%20feedback";
+        window.location.href = issueUrl;
       }
     };
 

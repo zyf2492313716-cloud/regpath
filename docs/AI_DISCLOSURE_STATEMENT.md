@@ -4,7 +4,7 @@ Project: RegPath
 Challenge: AI Agents for Founders Challenge, HETIC 2026
 Team: Yufeng Zhou, Yangzhou Fan, Leiluo Su, Xue Liu
 Date: 2026-12-08
-Contact: 26211020087@m.fudan.edu.cn
+Contact: open an issue at https://github.com/zyf2492313716-cloud/regpath/issues
 
 ## 1. What runs at inference time
 
